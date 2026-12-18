@@ -88,6 +88,12 @@
           "yaw": -110,
           "pitch": -2,
           "label": "Bath"
+        },
+        {
+          "to": "suite-terrace",
+          "yaw": 72,
+          "pitch": -4,
+          "label": "Terrace"
         }
       ]
     },
@@ -204,6 +210,12 @@
           "yaw": -146,
           "pitch": -4,
           "label": "Living"
+        },
+        {
+          "to": "suite-bedroom",
+          "yaw": 142,
+          "pitch": -4,
+          "label": "Bedroom"
         }
       ],
       "faceOut": true

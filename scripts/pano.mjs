@@ -4,6 +4,8 @@
 import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import sharp from 'sharp';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 
 const root = resolve(import.meta.dirname, '..');
 const src = join(root, 'images/pano');
@@ -25,7 +27,8 @@ for (const f of files) {
       await sharp(from).resize({ width: w }).webp({ quality: tag === 'mob' ? 84 : 90, effort: 5 }).toFile(to);
       console.log('pano', name);
     }
-    entry[tag] = name;
+    // ?v= changes whenever the picture does, so browsers never show a cached old 360.
+    entry[tag] = `${name}?v=${createHash('md5').update(readFileSync(to)).digest('hex').slice(0, 8)}`;
   }
   manifest[id] = entry;
 }
