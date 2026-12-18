@@ -11,10 +11,24 @@
           "yaw": 102,
           "pitch": -3,
           "label": "Bath"
+        }
+      ]
+    },
+    {
+      "id": "city-bedroom-high",
+      "image": "city-bedroom-high",
+      "stands": "city-bedroom",
+      "startYaw": -28,
+      "doors": [
+        {
+          "to": "city-bath",
+          "yaw": 102,
+          "pitch": -3,
+          "label": "Bath"
         },
         {
           "to": "city-terrace",
-          "yaw": -67,
+          "yaw": -53,
           "pitch": -4,
           "label": "Terrace"
         }
@@ -201,7 +215,7 @@
       "faceOut": true,
       "doors": [
         {
-          "to": "city-bedroom",
+          "to": "city-bedroom-high",
           "yaw": 0,
           "pitch": -4,
           "label": "Bedroom"

@@ -23,9 +23,11 @@ export function initViewer({ lenis, onReserve, onClose, locked, onPlace }) {
   let backText = null; // set by whoever opens the room (the floor gallery says where Back goes)
   loadPanos();
 
-  // A view with "from" exists only from that floor up (the City Room balcony on floors 15-20).
-  const VIEWS = (r) => r.views.filter((v) => !v.from || (floor ?? r.floor) >= v.from);
-  const shown = (panoId) => !SPACE(room).views.some((v) => v.pano === panoId) || VIEWS(SPACE(room)).some((v) => v.pano === panoId);
+  // A view with "from"/"upto" exists only on those floors (the City Room balcony, floors 15-20). A view that
+  // "stands" for another panorama takes its doors (the high bedroom answers the bath's door to the bedroom).
+  const VIEWS = (r) => r.views.filter((v) => (!v.from || (floor ?? r.floor) >= v.from) && (!v.upto || (floor ?? r.floor) <= v.upto));
+  const resolve = (panoId) => VIEWS(SPACE(room)).find((v) => v.pano === panoId || v.stands === panoId)?.pano ?? panoId;
+  const shown = (panoId) => !SPACE(room).views.some((v) => v.pano === panoId) || VIEWS(SPACE(room)).some((v) => v.pano === panoId || v.stands === panoId);
   const view = (i = index) => VIEWS(SPACE(room))[i];
   const is360 = (i = index) => hasPano(view(i).pano);
   const shotEl = (i) => (is360(i) ? panoHost : el.querySelector(`.viewer__shot[data-i="${i}"]`));
@@ -76,6 +78,7 @@ export function initViewer({ lenis, onReserve, onClose, locked, onPlace }) {
 
   /** A door in the 360 room: walk to the view whose panorama it leads to. */
   function walkTo(panoId, door) {
+    panoId = resolve(panoId);
     if (!VIEWS(SPACE(room)).some((v) => v.pano === panoId)) return onPlace?.(panoId); // a door to a non-360 place (the reception)
     const i = VIEWS(SPACE(room)).findIndex((v) => v.pano === panoId);
     if (i < 0 || switching) return;

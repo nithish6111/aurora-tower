@@ -4,6 +4,11 @@
     "desk": "city-bath.webp",
     "mob": "city-bath-m.webp"
   },
+  "city-bedroom-high": {
+    "vfov": 154.3,
+    "desk": "city-bedroom-high.webp",
+    "mob": "city-bedroom-high-m.webp"
+  },
   "city-bedroom": {
     "vfov": 154.3,
     "desk": "city-bedroom.webp",

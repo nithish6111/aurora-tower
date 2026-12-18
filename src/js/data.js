@@ -22,7 +22,8 @@ export const ROOMS = {
       { view: 'bath', label: 'Bath', x: 735, y: 215 },
     ],
     views: [
-      { id: 'bed', label: 'Bedroom', pano: 'city-bedroom', image: ['room-city'], alt: 'City Room at dusk: a king bed in ivory linen, a writing desk and a window wall over Manhattan' },
+      { id: 'bed', label: 'Bedroom', pano: 'city-bedroom', upto: 14, image: ['room-city'], alt: 'City Room at dusk: a king bed in ivory linen, a writing desk and a window wall over Manhattan' },
+      { id: 'bed', label: 'Bedroom', pano: 'city-bedroom-high', stands: 'city-bedroom', from: 15, image: ['room-city'], alt: 'City Room at dusk: a king bed in ivory linen, a writing desk and glass doors open to a balcony over Manhattan' },
       { id: 'bath', label: 'Bath', pano: 'city-bath', image: ['bath-city', 'bath'], alt: 'City Room bath: a glass rain shower, a lit round mirror and the skyline beyond' },
       // Only the high City Rooms (floors 15-20) have a balcony.
       { id: 'terrace', label: 'Terrace', pano: 'city-terrace', from: 15, image: ['room-city'], alt: 'The City Room balcony at blue hour: a glass rail, two lounge chairs and the avenue far below' },

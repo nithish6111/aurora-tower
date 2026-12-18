@@ -91,7 +91,7 @@ export function initSuite({ onView, onReserve }) {
       <p class="price" data-swap><span>From</span><b>${money(r.from)}</b><small>a night</small></p>
       <p class="panel__desc" data-swap>${r.desc}</p>
       <ul class="views" data-swap aria-label="Step inside">
-        ${r.views.map((v) => `<li><button type="button" data-view="${v.id}"><i class="dot" aria-hidden="true"></i>${v.label}<span aria-hidden="true">→</span></button></li>`).join('')}
+        ${r.views.filter((v) => !v.from).map((v) => `<li><button type="button" data-view="${v.id}"><i class="dot" aria-hidden="true"></i>${v.label}<span aria-hidden="true">→</span></button></li>`).join('')}
       </ul>
       <div class="panel__cta" data-swap>
         <button class="btn" type="button" data-explore>Step inside</button>

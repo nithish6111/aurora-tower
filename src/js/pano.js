@@ -151,7 +151,7 @@ export function createPano(host, { onWalk, allow }) {
     if (walking) return;
     walking = true;
     const from = room?.id;
-    const back = config.rooms[id]?.doors?.find((d) => d.to === from);
+    const back = config.rooms[id]?.doors?.find((d) => d.to === from || d.to === config.rooms[from]?.stands);
     // Outdoors (faceOut) you arrive looking at the view, not back at the door you came through.
     const arriveYaw = back && !config.rooms[id]?.faceOut ? back.yaw : config.rooms[id]?.startYaw;
     const loading = texture(id);
