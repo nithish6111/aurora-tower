@@ -96,6 +96,17 @@
     "ratio": 1.6,
     "mtime": 1797595655509.937
   },
+  "bath-city-high": {
+    "src": "images/new/aurora-tower-mid-bathroom.png",
+    "w": [
+      640,
+      1024,
+      1600,
+      1920
+    ],
+    "ratio": 1.6,
+    "mtime": 1797596722286.9307
+  },
   "terrace-suite": {
     "src": "images/new/aurora-suite-terrace.png",
     "w": [

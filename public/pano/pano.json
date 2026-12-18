@@ -233,6 +233,20 @@
           "label": "Bedroom"
         }
       ]
+    },
+    {
+      "id": "city-bath-high",
+      "image": "city-bath-high",
+      "stands": "city-bath",
+      "startYaw": 25,
+      "doors": [
+        {
+          "to": "city-bedroom",
+          "yaw": 112,
+          "pitch": -3,
+          "label": "Bedroom"
+        }
+      ]
     }
   ]
 }

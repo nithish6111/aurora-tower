@@ -23,7 +23,7 @@ export function initViewer({ lenis, onReserve, onClose, locked, onPlace }) {
   let backText = null; // set by whoever opens the room (the floor gallery says where Back goes)
   loadPanos();
 
-  // A view with "from"/"upto" exists only on those floors (the City Room balcony, floors 15-20). A view that
+  // A view with "from"/"upto" exists only on those floors (the City Room balcony, floors 14-20). A view that
   // "stands" for another panorama takes its doors (the high bedroom answers the bath's door to the bedroom).
   const VIEWS = (r) => r.views.filter((v) => (!v.from || (floor ?? r.floor) >= v.from) && (!v.upto || (floor ?? r.floor) <= v.upto));
   const resolve = (panoId) => VIEWS(SPACE(room)).find((v) => v.pano === panoId || v.stands === panoId)?.pano ?? panoId;

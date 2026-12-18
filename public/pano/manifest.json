@@ -1,4 +1,9 @@
 {
+  "city-bath-high": {
+    "vfov": 154.3,
+    "desk": "city-bath-high.webp?v=aaf9c211",
+    "mob": "city-bath-high-m.webp?v=9c0212d5"
+  },
   "city-bath": {
     "vfov": 154.3,
     "desk": "city-bath.webp?v=e87f4806",
@@ -6,8 +11,8 @@
   },
   "city-bedroom-high": {
     "vfov": 154.3,
-    "desk": "city-bedroom-high.webp?v=a3cd300a",
-    "mob": "city-bedroom-high-m.webp?v=d37b6491"
+    "desk": "city-bedroom-high.webp?v=c322f7aa",
+    "mob": "city-bedroom-high-m.webp?v=9caed1ea"
   },
   "city-bedroom": {
     "vfov": 154.3,

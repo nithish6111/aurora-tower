@@ -22,11 +22,12 @@ export const ROOMS = {
       { view: 'bath', label: 'Bath', x: 735, y: 215 },
     ],
     views: [
-      { id: 'bed', label: 'Bedroom', pano: 'city-bedroom', upto: 14, image: ['room-city'], alt: 'City Room at dusk: a king bed in ivory linen, a writing desk and a window wall over Manhattan' },
-      { id: 'bed', label: 'Bedroom', pano: 'city-bedroom-high', stands: 'city-bedroom', from: 15, image: ['room-city'], alt: 'City Room at dusk: a king bed in ivory linen, a writing desk and glass doors open to a balcony over Manhattan' },
-      { id: 'bath', label: 'Bath', pano: 'city-bath', image: ['bath-city', 'bath'], alt: 'City Room bath: white Carrara marble, a glass rain shower, an oak vanity and a lit mirror' },
-      // Only the high City Rooms (floors 15-20) have a balcony.
-      { id: 'terrace', label: 'Terrace', pano: 'city-terrace', from: 15, image: ['terrace-city', 'room-city'], alt: 'The City Room balcony at blue hour: a glass rail, two lounge chairs and the avenue far below' },
+      { id: 'bed', label: 'Bedroom', pano: 'city-bedroom', upto: 13, image: ['room-city'], alt: 'City Room at dusk: a king bed in ivory linen, a writing desk and a window wall over Manhattan' },
+      { id: 'bed', label: 'Bedroom', pano: 'city-bedroom-high', stands: 'city-bedroom', from: 14, image: ['room-city'], alt: 'City Room at dusk: a king bed in ivory linen, a writing desk and glass doors open to a balcony over Manhattan' },
+      { id: 'bath', label: 'Bath', pano: 'city-bath', upto: 13, image: ['bath-city', 'bath'], alt: 'City Room bath: white Carrara marble, a glass rain shower, an oak vanity and a lit mirror' },
+      { id: 'bath', label: 'Bath', pano: 'city-bath-high', stands: 'city-bath', from: 14, image: ['bath-city-high', 'bath-city'], alt: 'High-floor City Room bath: warm Crema Marfil marble, a round brass mirror, a fluted walnut vanity and a glass rain shower' },
+      // Only the high City Rooms (floors 14-20) have a balcony.
+      { id: 'terrace', label: 'Terrace', pano: 'city-terrace', from: 14, image: ['terrace-city', 'room-city'], alt: 'The City Room balcony at blue hour: a glass rail, two lounge chairs and the avenue far below' },
     ],
   },
   suite: {
@@ -41,7 +42,7 @@ export const ROOMS = {
     floor: 24,
     model: { x: 0.5, y: 0.55, w: 0.71 },
     desc: 'A home above the river: a curved sofa and dining for four, a separate bedroom with a walk-in wardrobe and a marble spa bath with a soaking tub under the skyline.',
-    features: ['Living room, dining for four', 'Glass wall to a private terrace', 'Walk-in wardrobe', 'Travertine bath, soaking tub'],
+    features: ['Living room, dining for four', 'Glass wall to a private terrace', 'Walk-in wardrobe', 'Marble spa bath, soaking tub'],
     hotspots: [
       { view: 'living', label: 'Living', x: 590, y: 395 },
       { view: 'bed', label: 'Bedroom', x: 985, y: 590 },
@@ -130,7 +131,7 @@ export const BEATS = [
 
 // Tower floors, bottom to top. Their outlines on the tower image are in shapes.js (traced on the real slab lines).
 const city = (n) => (n >= 14
-  ? { title: 'City Room · High', note: '340 sq ft · River glimpse', tag: 'From $585', room: 'city' }
+  ? { title: 'City Room · High', note: '340 sq ft · Balcony · River glimpse', tag: 'From $585', room: 'city' }
   : { title: 'City Room', note: '340 sq ft · Avenue view', tag: 'From $495', room: 'city' });
 
 export const FLOORS = [{ n: 1, title: 'Lobby & Hearth', note: 'Restaurant · All day', tag: 'Dining', room: null, link: 'lobby' }];
