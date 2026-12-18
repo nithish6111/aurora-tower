@@ -10,7 +10,7 @@ import { picture, preload, reducedMotion } from './media.js';
  */
 const smooth = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 
-export function initVeranda({ lenis, onOpen, onClose, onClosing }) {
+export function initVeranda({ lenis, onOpen, onClose, onClosing, onLift }) {
   const el = Object.assign(document.createElement('div'), { className: 'veranda' });
   el.setAttribute('role', 'dialog');
   el.setAttribute('aria-modal', 'true');
@@ -56,6 +56,7 @@ export function initVeranda({ lenis, onOpen, onClose, onClosing }) {
       <div class="veranda__shade"></div>
       <p class="pano-hint veranda__hint" data-hint>Scroll to walk the corridor</p>
       <button class="btn btn--solid veranda__open" type="button" data-open tabindex="-1">Open the door</button>
+      <button class="btn btn--glass floor-lift" type="button" data-lift aria-label="Call the lift on floor ${floor}"><span class="floor-lift__icon" aria-hidden="true">▴▾</span> Lift</button>
       <div class="viewer__bar">
         <div class="viewer__left">
           <button class="viewer__back" type="button" data-close><span aria-hidden="true">←</span> Back to the tower</button>
@@ -213,6 +214,7 @@ export function initVeranda({ lenis, onOpen, onClose, onClosing }) {
   }, { passive: true });
   el.addEventListener('click', (e) => {
     if (e.target.closest('[data-close]')) return close();
+    if (e.target.closest('[data-lift]')) return busy || onLift?.(floor);
     const door = e.target.closest('[data-door]');
     if (door) return enter(Number(door.dataset.door));
     if (e.target.closest('[data-open]')) return enter(Math.round(pos) - 1);

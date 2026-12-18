@@ -178,21 +178,22 @@ export function initLift({ onArrive }) {
   out.addEventListener('click', () => {
     const f = floorOf(at);
     out.hidden = true;
-    if (f.n === 1) return close();
+    if (f.n === from) return close(); // back where you got in: the doors just close behind you
     onArrive(f);
     lastFocus = null;
     setTimeout(() => close(), quick() ? 0 : 950);
   });
 
   let lastFocus = null;
-  function openLift() {
+  let from = 1; // the floor you got in on (the reception is floor 1)
+  function openLift(n = 1) {
     lastFocus = document.activeElement;
-    at = 1; queue = []; busy = false;
+    at = from = floorOf(n) ? n : 1; queue = []; busy = false;
     view.querySelectorAll('.lift__key').forEach((k) => k.classList.remove('is-lit'));
-    setScene(1); setDisplay(1); out.hidden = true;
+    setScene(at); setDisplay(at); out.hidden = true;
     gsap.set([doorL, doorR], { xPercent: (i) => (i ? 100 : -100) }); open = true;
     view.hidden = false;
-    view.querySelector('.lift__key[data-n="27"]').focus({ preventScroll: true });
+    view.querySelector(`.lift__key[data-n="${at === 27 ? 1 : 27}"]`).focus({ preventScroll: true });
     if (quick()) return gsap.set(view, { autoAlpha: 1 });
     // Step in: the car comes forward around you.
     gsap.timeline()

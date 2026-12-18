@@ -117,3 +117,7 @@
   .reception__frame { transform-origin: 36% 50%; translate: 14% -10%; }
   .reception__back { bottom: auto; top: calc(var(--nav-h, 64px) + 10px); }
 }
+/* "Lift" on every floor's veranda (veranda.js, foyer.js): call the lift from where you stand. */
+.floor-lift { position: absolute; z-index: 4; right: var(--pad); top: calc(var(--nav-h, 64px) + 16px); gap: 10px; }
+.floor-lift__icon { font-size: 0.7em; letter-spacing: -0.1em; color: #e8b66a; }
+@media (max-width: 820px) { .floor-lift { top: calc(var(--nav-h, 64px) + 8px); right: 16px; min-height: 36px; padding-block: 0; } }

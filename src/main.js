@@ -73,10 +73,12 @@ async function boot() {
   veranda = initVeranda({
     lenis,
     onClosing: () => { if (toTower) { toTower = false; stage.jump('tower'); } },
+    onLift: (n) => lift.open(n),
     onOpen: (room, n) => { suite.select(room, { animate: false }); viewer.setFloor(n, 'Back to the gallery'); viewer.open(room, ROOMS[room].views[0].id); },
   });
   foyer = initFoyer({
     lenis,
+    onLift: (n) => lift.open(n),
     onEnter: (link, n) => { viewer.setFloor(n, 'Back to the veranda'); viewer.open(link, PLACES[link].views[0].id); },
     onClosing: () => { if (toTower) { toTower = false; stage.jump('tower'); } },
   });
@@ -98,8 +100,12 @@ async function boot() {
     onBack: () => {},
     onLift: () => lift.open() });
   // The lift (a marker on the reception's lift doors): it rides to a floor, and "Step out" goes there.
+  // From a floor's veranda the lift can also go down to the lobby: the reception opens there.
   lift = initLift({ onArrive: (f) => {
-    desk.close(null, { instant: true }); fromScroll = false; fromTower = false; toTower = true;
+    desk.close(null, { instant: true }); fromScroll = false; fromTower = false; toTower = false;
+    veranda.close({ quick: true }); foyer.close({ quick: true });
+    if (f.n === 1) { fromScroll = true; fromTower = true; viewer.open('lobby', 'hall'); return desk.open(); }
+    toTower = true;
     viewer.close(() => onPick(f.room, f.n, f.link), { instant: true });
   } });
   stage = initStage({ floors, lenis, suite, desk, onLobby: () => { fromTower = true; fromScroll = true; viewer.open('lobby', 'hall'); } });

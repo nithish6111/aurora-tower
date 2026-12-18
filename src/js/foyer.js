@@ -9,7 +9,7 @@ const FOYERS = {
   roof: { n: 27, name: 'The Roof', door: 'The pivot door', img: 'foyer-roof', at: [0.5, 0.5], open: 'Open the door' },
 };
 
-export function initFoyer({ lenis, onEnter, onClosing }) {
+export function initFoyer({ lenis, onEnter, onClosing, onLift }) {
   const el = Object.assign(document.createElement('div'), { className: 'foyer' });
   el.setAttribute('role', 'dialog');
   el.setAttribute('aria-modal', 'true');
@@ -29,6 +29,7 @@ export function initFoyer({ lenis, onEnter, onClosing }) {
       <button type="button" class="door foyer__door" style="left:${f.at[0] * 100}%;top:${f.at[1] * 100}%" aria-label="${f.open}">
         <span class="door__ring" aria-hidden="true"></span><span class="door__label">Open</span></button>
       <button class="btn btn--solid foyer__open" type="button" data-open>${f.open}</button>
+      <button class="btn btn--glass floor-lift" type="button" data-lift aria-label="Call the lift on floor ${f.n}"><span class="floor-lift__icon" aria-hidden="true">▴▾</span> Lift</button>
       <div class="viewer__bar">
         <div class="viewer__left">
           <button class="viewer__back" type="button" data-close><span aria-hidden="true">←</span> Back to the tower</button>
@@ -38,7 +39,7 @@ export function initFoyer({ lenis, onEnter, onClosing }) {
   }
 
   const $ = (s) => el.querySelector(s);
-  const ui = () => [$('.foyer__door'), $('.foyer__open'), $('.viewer__bar')];
+  const ui = () => [$('.foyer__door'), $('.foyer__open'), $('.floor-lift'), $('.viewer__bar')];
 
   function open(id) {
     f = FOYERS[id]; link = id;
@@ -100,6 +101,7 @@ export function initFoyer({ lenis, onEnter, onClosing }) {
 
   el.addEventListener('click', (e) => {
     if (e.target.closest('[data-close]')) return close();
+    if (e.target.closest('[data-lift]')) return busy || onLift?.(f.n);
     if (e.target.closest('[data-open], .foyer__door')) enter();
   });
   el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !busy) close(); });
