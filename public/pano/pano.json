@@ -238,11 +238,11 @@
       "id": "city-bath-high",
       "image": "city-bath-high",
       "stands": "city-bath",
-      "startYaw": 25,
+      "startYaw": -15,
       "doors": [
         {
           "to": "city-bedroom",
-          "yaw": 112,
+          "yaw": -145,
           "pitch": -3,
           "label": "Bedroom"
         }

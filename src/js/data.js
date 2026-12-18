@@ -25,7 +25,7 @@ export const ROOMS = {
       { id: 'bed', label: 'Bedroom', pano: 'city-bedroom', upto: 13, image: ['room-city'], alt: 'City Room at dusk: a king bed in ivory linen, a writing desk and a window wall over Manhattan' },
       { id: 'bed', label: 'Bedroom', pano: 'city-bedroom-high', stands: 'city-bedroom', from: 14, image: ['room-city'], alt: 'City Room at dusk: a king bed in ivory linen, a writing desk and glass doors open to a balcony over Manhattan' },
       { id: 'bath', label: 'Bath', pano: 'city-bath', upto: 13, image: ['bath-city', 'bath'], alt: 'City Room bath: white Carrara marble, a glass rain shower, an oak vanity and a lit mirror' },
-      { id: 'bath', label: 'Bath', pano: 'city-bath-high', stands: 'city-bath', from: 14, image: ['bath-city-high', 'bath-city'], alt: 'High-floor City Room bath: warm Crema Marfil marble, a round brass mirror, a fluted walnut vanity and a glass rain shower' },
+      { id: 'bath', label: 'Bath', pano: 'city-bath-high', stands: 'city-bath', from: 14, image: ['bath-city-high', 'bath-city'], alt: 'High-floor City Room bath: a freestanding soaking tub at a skyline window, a fluted oak double vanity with travertine basins, and a sand limestone walk-in shower' },
       // Only the high City Rooms (floors 14-20) have a balcony.
       { id: 'terrace', label: 'Terrace', pano: 'city-terrace', from: 14, image: ['terrace-city', 'room-city'], alt: 'The City Room balcony at blue hour: a glass rail, two lounge chairs and the avenue far below' },
     ],
