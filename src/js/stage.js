@@ -159,6 +159,7 @@ export function initStage({ floors, lenis, suite, desk, onLobby, onReception }) 
   /** Jump straight to a chapter, no scroll animation (closing the lobby 360 puts you back on the tower). */
   function jump(id) {
     const y = story.offsetTop + (marks[id] ?? 0) * (story.offsetHeight - innerHeight);
+    gliding = performance.now() + 600; // a jump is not a scroll: it must not trip the lobby's auto-open
     if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else window.scrollTo(0, y);
     lastP = marks[id] ?? 0;
   }
@@ -223,8 +224,8 @@ export function initStage({ floors, lenis, suite, desk, onLobby, onReception }) 
     /** Rooms: walk to the reception, then open the plans there. */
     gotoRooms(room) {
       if (plansOpen) return openPlans(room);
-      const wait = goto('house');
-      setTimeout(() => openPlans(room), wait);
+      jump('house'); // no glide: the lobby still under the scroll is never a stop
+      openPlans(room);
     },
   };
 }

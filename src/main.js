@@ -122,8 +122,8 @@ async function boot() {
       if (id !== 'rooms') stage.closePlans({ quick: true });
       if (id === 'rooms') return stage.gotoRooms();
       if (id === 'reserve') return goReserve(suite.room);
-      // The house: glide to the lobby, then step into its 360 (the still under the scroll is not a place to stop).
-      if (id === 'lobby') return setTimeout(openLobby, stage.goto('lobby'));
+      // The house: straight into the lobby 360, no glide past the still under the scroll.
+      if (id === 'lobby') { stage.jump('lobby'); return openLobby(); }
       if (id in stage.marks) stage.goto(id);
     };
     if (document.querySelector('[data-viewer]').hidden) { veranda.close({ quick: true }); foyer.close({ quick: true }); route(); }

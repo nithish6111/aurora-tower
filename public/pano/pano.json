@@ -100,18 +100,18 @@
     {
       "id": "suite-bath",
       "image": "suite-bath",
-      "startYaw": 30,
+      "startYaw": -95,
       "doors": [
         {
           "to": "suite-bedroom",
-          "yaw": 137,
-          "pitch": -5,
+          "yaw": 94,
+          "pitch": -3,
           "label": "Bedroom"
         },
         {
           "to": "suite-living",
-          "yaw": 171,
-          "pitch": -2,
+          "yaw": 122,
+          "pitch": -3,
           "label": "Living"
         }
       ]

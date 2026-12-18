@@ -40,7 +40,7 @@ export const ROOMS = {
     image: 'cut-suite',
     floor: 24,
     model: { x: 0.5, y: 0.55, w: 0.71 },
-    desc: 'A home above the river: a curved sofa and dining for four, a separate bedroom with a walk-in wardrobe and a travertine bath with a soaking tub.',
+    desc: 'A home above the river: a curved sofa and dining for four, a separate bedroom with a walk-in wardrobe and a marble spa bath with a soaking tub under the skyline.',
     features: ['Living room, dining for four', 'Glass wall to a private terrace', 'Walk-in wardrobe', 'Travertine bath, soaking tub'],
     hotspots: [
       { view: 'living', label: 'Living', x: 590, y: 395 },
@@ -50,7 +50,7 @@ export const ROOMS = {
     views: [
       { id: 'living', label: 'Living & Dining', pano: 'suite-living', image: ['living'], alt: 'Suite living room at dusk: a curved cream sofa and a double-height glass wall open to the terrace and the river' },
       { id: 'bed', label: 'Bedroom', pano: 'suite-bedroom', image: ['suite-bed'], alt: 'Suite bedroom at dusk with a terrace door open to the river and the skyline' },
-      { id: 'bath', label: 'Bath', pano: 'suite-bath', image: ['bath'], alt: 'Travertine bath with a freestanding tub and two round brass mirrors' },
+      { id: 'bath', label: 'Bath', pano: 'suite-bath', image: ['bath'], alt: 'Calacatta Viola marble bath with a sculpted soaking tub under the skyline window, a fluted-glass rain shower and backlit brass mirrors' },
       { id: 'terrace', label: 'Terrace', pano: 'suite-terrace', image: ['living'], alt: 'The suite terrace at blue hour: a fire table, loungers, dining under a bronze pergola and the river skyline' },
     ],
   },
