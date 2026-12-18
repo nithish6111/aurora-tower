@@ -1,0 +1,12 @@
+/* The small veranda on floors 26 and 27 (foyer.js): one still, its open twin on top, a door marker and an Open button. */
+.foyer { position: fixed; inset: 0; z-index: 29; overflow: hidden; background: #030509; }
+.foyer[hidden] { display: none; }
+.foyer__still { position: absolute; inset: 0; will-change: transform; }
+.foyer__shot, .foyer__shot picture, .foyer__shot img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.foyer__shot img { object-fit: cover; }
+.foyer__still::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(3, 5, 9, 0.55)), linear-gradient(180deg, transparent 70%, rgba(3, 5, 9, 0.6)); }
+.foyer__shade { position: absolute; inset: 0; z-index: 3; background: #030509; opacity: 0; visibility: hidden; pointer-events: none; }
+.foyer__door { z-index: 2; position: absolute; transform: translate(0, 0); }
+.foyer__open { position: absolute; z-index: 2; left: 50%; bottom: clamp(96px, 15vh, 140px); transform: translateX(-50%); white-space: nowrap; }
+.foyer .viewer__bar { z-index: 4; }

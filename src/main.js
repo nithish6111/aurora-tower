@@ -12,6 +12,7 @@ import './css/reserve.css';
 import './css/veranda.css';
 import './css/desk.css';
 import './css/lift.css';
+import './css/foyer.css';
 
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -25,6 +26,7 @@ import { initReserve } from './js/reserve.js';
 import { initVeranda } from './js/veranda.js';
 import { initDesk } from './js/desk.js';
 import { initLift } from './js/lift.js';
+import { initFoyer } from './js/foyer.js';
 import { ROOMS, PLACES } from './js/data.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -54,16 +56,18 @@ async function boot() {
   let fromScroll = false; // the scroll opened the lobby 360 after the tower: Back returns to the tower
   let fromTower = false; // the lobby opens straight from the tower: closing it has no room model to zoom out of
   let veranda;
+  let foyer;
   const viewer = initViewer({
     lenis,
     onReserve: (id) => goReserve(ROOMS[id] ? id : suite.room),
     // A room opened from a floor's gallery steps back out of its door; Reserve leaves the gallery too.
     onClose: (o) => {
       if (veranda.isOpen()) return o?.quiet ? veranda.close({ quick: true }) : veranda.back();
+      if (foyer.isOpen()) return o?.quiet ? foyer.close({ quick: true }) : foyer.back();
       if (fromScroll || toTower) { fromScroll = false; fromTower = false; toTower = false; stage.jump('tower'); return; }
       if (fromTower) fromTower = false; else suite.zoomOut();
     },
-    locked: () => veranda.isOpen() || Boolean(stage?.plansOpen) || Boolean(desk?.isOpen) || Boolean(lift?.isOpen),
+    locked: () => veranda.isOpen() || foyer.isOpen() || Boolean(stage?.plansOpen) || Boolean(desk?.isOpen) || Boolean(lift?.isOpen),
     onPlace: (id) => { if (id === 'reception') desk.open(); },
   });
   veranda = initVeranda({
@@ -71,8 +75,14 @@ async function boot() {
     onClosing: () => { if (toTower) { toTower = false; stage.jump('tower'); } },
     onOpen: (room, n) => { suite.select(room, { animate: false }); viewer.setFloor(n, 'Back to the gallery'); viewer.open(room, ROOMS[room].views[0].id); },
   });
+  foyer = initFoyer({
+    lenis,
+    onEnter: (link, n) => { viewer.setFloor(n, 'Back to the veranda'); viewer.open(link, PLACES[link].views[0].id); },
+    onClosing: () => { if (toTower) { toTower = false; stage.jump('tower'); } },
+  });
   suite = initSuite({ onView: (room, view, origin, zoom) => viewer.open(room, view, origin, zoom), onReserve: goReserve });
   const onPick = (room, n, link) => {
+    if (foyer.open(link)) return; // floors 26 and 27: their small veranda first, then the door into the 360
     if (PLACES[link]) { fromTower = true; return viewer.open(link, PLACES[link].views[0].id); }
     if (link) return stage.goto(link);
     if (room) return veranda.open(room, n);
@@ -106,7 +116,7 @@ async function boot() {
       if (id === 'reserve') return goReserve(suite.room);
       if (id in stage.marks) stage.goto(id);
     };
-    if (document.querySelector('[data-viewer]').hidden) { veranda.close({ quick: true }); route(); }
+    if (document.querySelector('[data-viewer]').hidden) { veranda.close({ quick: true }); foyer.close({ quick: true }); route(); }
     else { suite.zoomOut(); viewer.close(route); }
   });
 

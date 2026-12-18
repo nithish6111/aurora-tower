@@ -199,6 +199,54 @@
     "ratio": 2.3331,
     "mtime": 1797572420912.8528
   },
+  "foyer-gym": {
+    "src": "images/aurora-foyer-gym.png",
+    "w": [
+      640,
+      1024,
+      1600,
+      1920,
+      2720
+    ],
+    "ratio": 1.7778,
+    "mtime": 1797590033694.7698
+  },
+  "foyer-gym-open": {
+    "src": "images/aurora-foyer-gym-open.png",
+    "w": [
+      640,
+      1024,
+      1600,
+      1920,
+      2720
+    ],
+    "ratio": 1.7778,
+    "mtime": 1797590044979.9998
+  },
+  "foyer-roof": {
+    "src": "images/aurora-foyer-roof.png",
+    "w": [
+      640,
+      1024,
+      1600,
+      1920,
+      2720
+    ],
+    "ratio": 1.7778,
+    "mtime": 1797590056190.9116
+  },
+  "foyer-roof-open": {
+    "src": "images/aurora-foyer-roof-open.png",
+    "w": [
+      640,
+      1024,
+      1600,
+      1920,
+      2720
+    ],
+    "ratio": 1.7778,
+    "mtime": 1797590067384.6755
+  },
   "dining": {
     "src": "images/new/aurora-dining.png",
     "w": [

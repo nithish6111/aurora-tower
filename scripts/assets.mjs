@@ -41,6 +41,10 @@ const slots = {
   'door-city-4': [img('aurora-door-city-4.png')],
   'door-suite-1': [img('aurora-door-suite-1.png')],
   'door-suite-2': [img('aurora-door-suite-2.png')],
+  'foyer-gym': [img('aurora-foyer-gym.png')],
+  'foyer-gym-open': [img('aurora-foyer-gym-open.png')],
+  'foyer-roof': [img('aurora-foyer-roof.png')],
+  'foyer-roof-open': [img('aurora-foyer-roof-open.png')],
   dining: [drop('dining')], // the old dining photo shows mountains: no NYC dining until new art lands
 };
 const widths = [640, 1024, 1600, 1920, 2720]; // 2720: the 2K tower stays sharp on Retina through the push-in
