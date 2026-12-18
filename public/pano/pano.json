@@ -11,12 +11,6 @@
           "yaw": 102,
           "pitch": -3,
           "label": "Bath"
-        },
-        {
-          "to": "city-terrace",
-          "yaw": -67,
-          "pitch": -4,
-          "label": "Terrace"
         }
       ]
     },
@@ -179,20 +173,6 @@
           "label": "Gym"
         }
       ]
-    },
-    {
-      "id": "city-terrace",
-      "image": "city-terrace",
-      "startYaw": 180,
-      "doors": [
-        {
-          "to": "city-bedroom",
-          "yaw": 0,
-          "pitch": -4,
-          "label": "Bedroom"
-        }
-      ],
-      "faceOut": true
     },
     {
       "id": "suite-terrace",

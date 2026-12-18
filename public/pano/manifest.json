@@ -9,11 +9,6 @@
     "desk": "city-bedroom.webp",
     "mob": "city-bedroom-m.webp"
   },
-  "city-terrace": {
-    "vfov": 154.3,
-    "desk": "city-terrace.webp",
-    "mob": "city-terrace-m.webp"
-  },
   "gym-pool": {
     "vfov": 154.3,
     "desk": "gym-pool.webp",
