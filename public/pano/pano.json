@@ -37,11 +37,11 @@
     {
       "id": "city-bath",
       "image": "city-bath",
-      "startYaw": 10,
+      "startYaw": 25,
       "doors": [
         {
           "to": "city-bedroom",
-          "yaw": 134,
+          "yaw": 112,
           "pitch": -3,
           "label": "Bedroom"
         }

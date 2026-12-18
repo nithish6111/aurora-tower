@@ -24,9 +24,9 @@ export const ROOMS = {
     views: [
       { id: 'bed', label: 'Bedroom', pano: 'city-bedroom', upto: 14, image: ['room-city'], alt: 'City Room at dusk: a king bed in ivory linen, a writing desk and a window wall over Manhattan' },
       { id: 'bed', label: 'Bedroom', pano: 'city-bedroom-high', stands: 'city-bedroom', from: 15, image: ['room-city'], alt: 'City Room at dusk: a king bed in ivory linen, a writing desk and glass doors open to a balcony over Manhattan' },
-      { id: 'bath', label: 'Bath', pano: 'city-bath', image: ['bath-city', 'bath'], alt: 'City Room bath: a glass rain shower, a lit round mirror and the skyline beyond' },
+      { id: 'bath', label: 'Bath', pano: 'city-bath', image: ['bath-city', 'bath'], alt: 'City Room bath: white Carrara marble, a glass rain shower, an oak vanity and a lit mirror' },
       // Only the high City Rooms (floors 15-20) have a balcony.
-      { id: 'terrace', label: 'Terrace', pano: 'city-terrace', from: 15, image: ['room-city'], alt: 'The City Room balcony at blue hour: a glass rail, two lounge chairs and the avenue far below' },
+      { id: 'terrace', label: 'Terrace', pano: 'city-terrace', from: 15, image: ['terrace-city', 'room-city'], alt: 'The City Room balcony at blue hour: a glass rail, two lounge chairs and the avenue far below' },
     ],
   },
   suite: {
@@ -51,7 +51,7 @@ export const ROOMS = {
       { id: 'living', label: 'Living & Dining', pano: 'suite-living', image: ['living'], alt: 'Suite living room at dusk: a curved cream sofa and a double-height glass wall open to the terrace and the river' },
       { id: 'bed', label: 'Bedroom', pano: 'suite-bedroom', image: ['suite-bed'], alt: 'Suite bedroom at dusk with a terrace door open to the river and the skyline' },
       { id: 'bath', label: 'Bath', pano: 'suite-bath', image: ['bath'], alt: 'Calacatta Viola marble bath with a sculpted soaking tub under the skyline window, a fluted-glass rain shower and backlit brass mirrors' },
-      { id: 'terrace', label: 'Terrace', pano: 'suite-terrace', image: ['living'], alt: 'The suite terrace at blue hour: a fire table, loungers, dining under a bronze pergola and the river skyline' },
+      { id: 'terrace', label: 'Terrace', pano: 'suite-terrace', image: ['terrace-suite', 'living'], alt: 'The suite terrace at blue hour: a fire table, loungers, dining under a bronze pergola and the river skyline' },
     ],
   },
 };

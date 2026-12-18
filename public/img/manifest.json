@@ -44,24 +44,26 @@
     "mtime": 1797529694939.954
   },
   "living": {
-    "src": "images/aurora-suite-living.png",
+    "src": "images/new/aurora-suite-living.png",
     "w": [
       640,
       1024,
-      1600
+      1600,
+      1920
     ],
-    "ratio": 1.7778,
-    "mtime": 1797529696176.6597
+    "ratio": 1.6,
+    "mtime": 1797595655526.0513
   },
   "bath": {
-    "src": "images/aurora-suite-bath.png",
+    "src": "images/new/aurora-suite-bath.png",
     "w": [
       640,
       1024,
-      1600
+      1600,
+      1920
     ],
-    "ratio": 1.7778,
-    "mtime": 1797529695768.6282
+    "ratio": 1.6,
+    "mtime": 1797595655541.3599
   },
   "suite-bed": {
     "src": "images/new/aurora-suite-bedroom.png",
@@ -88,10 +90,33 @@
     "w": [
       640,
       1024,
-      1600
+      1600,
+      1920
     ],
-    "ratio": 1.7778,
-    "mtime": 1797531415411.9556
+    "ratio": 1.6,
+    "mtime": 1797595655509.937
+  },
+  "terrace-suite": {
+    "src": "images/new/aurora-suite-terrace.png",
+    "w": [
+      640,
+      1024,
+      1600,
+      1920
+    ],
+    "ratio": 1.6,
+    "mtime": 1797595655526.8848
+  },
+  "terrace-city": {
+    "src": "images/new/aurora-city-terrace.png",
+    "w": [
+      640,
+      1024,
+      1600,
+      1920
+    ],
+    "ratio": 1.6,
+    "mtime": 1797595655552.9404
   },
   "lobby": {
     "src": "images/new/aurora-lobby.png",

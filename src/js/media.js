@@ -16,7 +16,8 @@ export const has = (name) => Boolean(IMG[name]);
 /** The first slot in the list that has an image. */
 export const pick = (...names) => names.find(has) || names.at(-1);
 
-const set = (name, ext) => IMG[name].w.map((w) => `${base}img/${name}-${w}.${ext} ${w}w`).join(', ');
+const v = (name) => (IMG[name].mtime ? `?v=${Math.round(IMG[name].mtime).toString(36)}` : ''); // new art never hides behind a cached copy
+const set = (name, ext) => IMG[name].w.map((w) => `${base}img/${name}-${w}.${ext}${v(name)} ${w}w`).join(', ');
 
 /** <picture> markup with AVIF + WebP sources at every built width. */
 export function picture(name, { alt = '', sizes = 'max(100vw, 177.78svh)', cls = '', eager = false } = {}) {
@@ -26,7 +27,7 @@ export function picture(name, { alt = '', sizes = 'max(100vw, 177.78svh)', cls =
   return `<picture class="${cls}">
     <source type="image/avif" srcset="${set(name, 'avif')}" sizes="${sizes}">
     <source type="image/webp" srcset="${set(name, 'webp')}" sizes="${sizes}">
-    <img src="${base}img/${name}-${top}.webp" alt="${alt}" width="${top}" height="${Math.round(top / e.ratio)}" decoding="async"
+    <img src="${base}img/${name}-${top}.webp${v(name)}" alt="${alt}" width="${top}" height="${Math.round(top / e.ratio)}" decoding="async"
       ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} draggable="false">
   </picture>`;
 }
@@ -38,7 +39,7 @@ export function preload(name) {
   const w = IMG[name].w.find((s) => s >= want) || IMG[name].w.at(-1);
   const img = new Image();
   img.decoding = 'async';
-  img.src = `${base}img/${name}-${w}.${supportsAvif ? 'avif' : 'webp'}`;
+  img.src = `${base}img/${name}-${w}.${supportsAvif ? 'avif' : 'webp'}${v(name)}`;
   return img.decode?.().catch(() => {}) ?? Promise.resolve();
 }
 

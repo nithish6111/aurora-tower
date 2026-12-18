@@ -32,6 +32,8 @@ const slots = {
   'suite-bed': [drop('suite', 'bed'), old('aurora-suite.jpg')],
   'room-city': [drop('city', 'bed'), old('aurora-room-city.jpg')],
   'bath-city': [drop('city', 'bath')],
+  'terrace-suite': [drop('suite', 'terrace')],
+  'terrace-city': [drop('city', 'terrace')],
   lobby: [drop('lobby'), old('aurora-hero.jpg')],
   'corridor-city': [img('aurora-corridor-city.png')],
   'corridor-suite': [img('aurora-corridor-suite.png')],
