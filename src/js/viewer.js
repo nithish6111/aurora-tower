@@ -23,13 +23,16 @@ export function initViewer({ lenis, onReserve, onClose, locked, onPlace }) {
   let backText = null; // set by whoever opens the room (the floor gallery says where Back goes)
   loadPanos();
 
-  const view = (i = index) => SPACE(room).views[i];
+  // A view with "from" exists only from that floor up (the City Room balcony on floors 15-20).
+  const VIEWS = (r) => r.views.filter((v) => !v.from || (floor ?? r.floor) >= v.from);
+  const shown = (panoId) => !SPACE(room).views.some((v) => v.pano === panoId) || VIEWS(SPACE(room)).some((v) => v.pano === panoId);
+  const view = (i = index) => VIEWS(SPACE(room))[i];
   const is360 = (i = index) => hasPano(view(i).pano);
   const shotEl = (i) => (is360(i) ? panoHost : el.querySelector(`.viewer__shot[data-i="${i}"]`));
 
   function render(r) {
     el.innerHTML = `
-      ${r.views.map((v, i) => `<div class="viewer__shot" data-i="${i}">${picture(pick(...v.image), { alt: v.alt, eager: i === index })}</div>`).join('')}
+      ${VIEWS(r).map((v, i) => `<div class="viewer__shot" data-i="${i}">${picture(pick(...v.image), { alt: v.alt, eager: i === index })}</div>`).join('')}
       <div class="viewer__dim"></div>
       <div class="viewer__bar">
         <div class="viewer__left">
@@ -40,7 +43,7 @@ export function initViewer({ lenis, onReserve, onClose, locked, onPlace }) {
         <div class="viewer__right">
           <p class="viewer__hint" data-hint hidden>Scroll to look around</p>
           <div class="viewer__tabs" role="tablist" aria-label="${r.name} views">
-            ${r.views.map((v, i) => `<button type="button" role="tab" data-i="${i}" aria-selected="false">${v.label}</button>`).join('')}
+            ${VIEWS(r).map((v, i) => `<button type="button" role="tab" data-i="${i}" aria-selected="false">${v.label}</button>`).join('')}
           </div>
           <button class="btn btn--solid viewer__reserve" type="button" data-reserve>Reserve</button>
         </div>
@@ -67,14 +70,14 @@ export function initViewer({ lenis, onReserve, onClose, locked, onPlace }) {
   }
 
   async function show360(i, yaw) {
-    if (!pano) { const { createPano } = await import('./pano.js'); pano ??= createPano(panoHost, { onWalk: walkTo }); }
+    if (!pano) { const { createPano } = await import('./pano.js'); pano ??= createPano(panoHost, { onWalk: walkTo, allow: (to) => shown(to) }); }
     await pano.show(view(i).pano, yaw);
   }
 
   /** A door in the 360 room: walk to the view whose panorama it leads to. */
   function walkTo(panoId, door) {
-    if (!SPACE(room).views.some((v) => v.pano === panoId)) return onPlace?.(panoId); // a door to a non-360 place (the reception)
-    const i = SPACE(room).views.findIndex((v) => v.pano === panoId);
+    if (!VIEWS(SPACE(room)).some((v) => v.pano === panoId)) return onPlace?.(panoId); // a door to a non-360 place (the reception)
+    const i = VIEWS(SPACE(room)).findIndex((v) => v.pano === panoId);
     if (i < 0 || switching) return;
     index = i;
     label(i);
@@ -84,7 +87,7 @@ export function initViewer({ lenis, onReserve, onClose, locked, onPlace }) {
 
   function go(i) {
     const r = SPACE(room);
-    i = (i + r.views.length) % r.views.length;
+    i = (i + VIEWS(r).length) % VIEWS(r).length;
     if (i === index || switching) return;
     // 360 to 360: walk through the door that leads there (or just crossfade if there is none).
     if (is360(index) && is360(i)) {
@@ -120,7 +123,7 @@ export function initViewer({ lenis, onReserve, onClose, locked, onPlace }) {
     const r = SPACE(roomId);
     room = roomId;
     await loadPanos();
-    index = Math.max(0, r.views.findIndex((v) => v.id === viewId));
+    index = Math.max(0, VIEWS(r).findIndex((v) => v.id === viewId));
     lastFocus = origin || document.activeElement;
     render(r);
     label(index);
@@ -144,7 +147,7 @@ export function initViewer({ lenis, onReserve, onClose, locked, onPlace }) {
     }
     startDrift(shot);
     setTimeout(() => el.querySelector('[role="tab"][aria-selected="true"]')?.focus({ preventScroll: true }), quick ? 0 : 700);
-    r.views.forEach((v) => preload(pick(...v.image)));
+    VIEWS(r).forEach((v) => preload(pick(...v.image)));
   }
 
   function close(then, { instant = false } = {}) {
@@ -161,6 +164,7 @@ export function initViewer({ lenis, onReserve, onClose, locked, onPlace }) {
         el.hidden = true;
         el.innerHTML = '';
         backText = null;
+        floor = null;
         if (!locked?.()) { document.documentElement.style.overflow = ''; lenis?.start(); }
         if (then) then(); else lastFocus?.focus?.({ preventScroll: true });
       },

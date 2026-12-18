@@ -24,7 +24,7 @@ const wrap = (a) => ((((a + 180) % 360) + 360) % 360) - 180;
  * arrow keys, and door hotspots that walk to the next room: a push toward the door, a crossfade, the new room
  * facing back toward the door you came through. onWalk(toId) asks the viewer to switch rooms.
  */
-export function createPano(host, { onWalk }) {
+export function createPano(host, { onWalk, allow }) {
   const config = panoConfig();
   const still = reducedMotion();
   const debug = new URLSearchParams(location.search).has('pano-debug');
@@ -86,9 +86,9 @@ export function createPano(host, { onWalk }) {
   const clampPitch = () => { const m = maxPitch(); look.pitch = Math.min(m, Math.max(-m, look.pitch)); };
 
   function drawDoors() {
-    doorsEl.innerHTML = (room?.doors || []).map((d, i) => `
+    doorsEl.innerHTML = (room?.doors || []).map((d, i) => (allow && !allow(d.to) ? '' : `
       <button class="door" type="button" data-door="${i}" aria-label="Walk to the ${d.label}">
-        <span class="door__ring" aria-hidden="true"></span><span class="door__label">${d.label}</span></button>`).join('');
+        <span class="door__ring" aria-hidden="true"></span><span class="door__label">${d.label}</span></button>`)).join('');
   }
 
   const v = new Vector3();

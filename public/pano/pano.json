@@ -11,6 +11,12 @@
           "yaw": 102,
           "pitch": -3,
           "label": "Bath"
+        },
+        {
+          "to": "city-terrace",
+          "yaw": -67,
+          "pitch": -4,
+          "label": "Terrace"
         }
       ]
     },
@@ -187,6 +193,20 @@
         }
       ],
       "faceOut": true
+    },
+    {
+      "id": "city-terrace",
+      "image": "city-terrace",
+      "startYaw": 180,
+      "faceOut": true,
+      "doors": [
+        {
+          "to": "city-bedroom",
+          "yaw": 0,
+          "pitch": -4,
+          "label": "Bedroom"
+        }
+      ]
     }
   ]
 }
