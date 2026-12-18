@@ -1,0 +1,76 @@
+/* Full-screen room views */
+.viewer { position: fixed; inset: 0; z-index: 30; background: var(--ink); overflow: hidden; }
+.viewer__shot { position: absolute; inset: 0; opacity: 0; visibility: hidden; will-change: opacity, transform; }
+.viewer__shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.viewer__shot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.viewer__dim { position: absolute; inset: 0; background: #05080f; opacity: 0; pointer-events: none; }
+.viewer::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, rgba(5, 8, 15, 0.72) 0%, rgba(5, 8, 15, 0.2) 22%, rgba(5, 8, 15, 0) 36%), linear-gradient(180deg, rgba(5, 8, 15, 0.45) 0%, rgba(5, 8, 15, 0) 18%); }
+
+.viewer__bar {
+  position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: clamp(22px, 4.5vh, 44px);
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+}
+.viewer__left { display: flex; align-items: flex-end; gap: 22px; min-width: 0; }
+.viewer__right { display: flex; align-items: center; gap: 10px; }
+.viewer__back, .viewer__tabs button {
+  min-height: 36px; padding: 0 16px; border: 1px solid rgba(243, 238, 228, 0.22); border-radius: 999px; white-space: nowrap;
+  background: rgba(8, 12, 24, 0.42); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  font: 400 9.5px/1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--ivory-2);
+  transition: background 0.5s var(--ease), color 0.5s var(--ease), border-color 0.5s var(--ease);
+}
+.viewer__back { display: inline-flex; align-items: center; gap: 8px; }
+.viewer__back:hover, .viewer__tabs button:hover { color: var(--ivory); border-color: rgba(243, 238, 228, 0.5); }
+.viewer__title small { display: block; font: 400 9.5px/1 var(--mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--ivory-2); }
+.viewer__title b { display: block; margin-top: 9px; font: 400 clamp(26px, 2.5vw, 36px)/1 var(--serif); white-space: nowrap; }
+.viewer__tabs { display: flex; gap: 8px; }
+.viewer__tabs button[aria-selected='true'] { background: var(--ivory); border-color: var(--ivory); color: var(--navy); }
+.viewer__reserve { min-height: 36px; padding: 0 18px; font-size: 9.5px; }
+
+@media (max-width: 820px) {
+  .viewer__bar { flex-direction: column; align-items: stretch; gap: 16px; left: 16px; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); }
+  .viewer__left { flex-direction: column-reverse; align-items: flex-start; gap: 14px; }
+  .viewer__back { position: fixed; top: calc(var(--nav-h) + 8px); left: 16px; }
+  .viewer__right { overflow-x: auto; scrollbar-width: none; }
+  .viewer__tabs button { padding: 0 13px; }
+  .viewer__reserve { display: none; }
+  .viewer__title b { font-size: 28px; }
+}
+
+/* 360 rooms (pano.js) */
+.viewer__pano { position: absolute; inset: 0; opacity: 0; visibility: hidden; will-change: opacity, transform; touch-action: none; }
+.pano__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; }
+.viewer__pano.is-dragging .pano__canvas { cursor: grabbing; }
+.pano__doors { position: absolute; inset: 0; pointer-events: none; }
+.door { position: absolute; left: 0; top: 0; z-index: 1; display: grid; justify-items: center; gap: 10px; padding: 0; border: 0;
+  background: none; color: var(--ivory); pointer-events: auto; margin: -21px 0 0 -21px; will-change: transform; }
+.door__ring { position: relative; width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid rgba(255, 246, 228, 0.95);
+  background: radial-gradient(circle, rgba(255, 236, 200, 0.55) 0 18%, rgba(255, 236, 200, 0.08) 22% 100%);
+  box-shadow: 0 0 22px rgba(255, 220, 160, 0.55), inset 0 0 12px rgba(255, 220, 160, 0.35);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); transition: transform 0.4s var(--ease); }
+.door__ring::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; border: 1px solid rgba(255, 246, 228, 0.5);
+  animation: door-pulse 2.4s var(--ease-io) infinite; }
+@keyframes door-pulse { from { transform: scale(0.8); opacity: 0.9; } to { transform: scale(1.35); opacity: 0; } }
+.door__label { padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(243, 238, 228, 0.25); white-space: nowrap;
+  background: rgba(8, 12, 24, 0.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  font: 400 9.5px/1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; }
+.door:hover .door__ring, .door:focus-visible .door__ring { transform: scale(1.14); }
+.door:focus-visible { outline: none; }
+.door:focus-visible .door__label { background: var(--ivory); color: var(--navy); }
+.pano__debug { position: absolute; z-index: 3; padding: 6px 9px; border-radius: 4px; background: rgba(0, 0, 0, 0.75); color: #9f9;
+  font: 400 12px/1 var(--mono); pointer-events: none; white-space: nowrap; }
+.viewer__hint { margin: 0 8px 0 0; font: 400 9.5px/1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--ivory-3); }
+.viewer.is-360::after { pointer-events: none; }
+@media (max-width: 820px) { .viewer__hint { display: none; } }
+@media (prefers-reduced-motion: reduce) { .door__ring::after { animation: none; } }
+
+/* Scroll-to-turn hint for the 360 rooms */
+.pano-hint {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  padding: .7rem 1.2rem; border-radius: 999px; pointer-events: none;
+  font: 500 .7rem/1 'DM Mono', monospace; letter-spacing: .22em; text-transform: uppercase;
+  color: #f4efe6; background: rgba(12, 16, 30, .38); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  transition: opacity .8s ease;
+}
+.pano-hint.is-gone { opacity: 0; }
+.door { transition: opacity .25s linear; }

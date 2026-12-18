@@ -1,0 +1,26 @@
+{
+  "name": "aurora-tower",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "assets": "node scripts/assets.mjs",
+    "clips": "node scripts/clips.mjs",
+    "dev": "vite --port 5290",
+    "build": "node scripts/assets.mjs && node scripts/clips.mjs && node scripts/pano.mjs && vite build",
+    "pano": "node scripts/pano.mjs",
+    "preview": "vite preview --port 5290 --strictPort"
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "@fontsource/dm-mono": "^5.3.1",
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.31",
+    "three": "^0.187.0"
+  }
+}

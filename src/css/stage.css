@@ -1,0 +1,164 @@
+/* The scroll story: a tall section whose stage sticks to the viewport. */
+.story { position: relative; height: var(--len, 1000svh); }
+.stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--ink); isolation: isolate; }
+
+.layer { position: absolute; inset: 0; will-change: opacity, transform; }
+.layer--facade, .layer--video, .layer--suite, .layer--beat, .layer--reserve { opacity: 0; visibility: hidden; }
+/* The cutaway's scene: the same ink as the renders' backdrop, lit from above, falling off to the edges. */
+.layer--suite { background:
+  radial-gradient(60% 55% at 43% 46%, rgba(214, 176, 120, 0.10) 0%, rgba(214, 176, 120, 0) 70%),
+  radial-gradient(130% 100% at 43% 52%, #142140 0%, #0d1428 48%, #070b17 100%); }
+.layer--facade::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, rgba(6, 10, 20, 0.66) 0%, rgba(6, 10, 20, 0) 42%); }
+
+/* Full-frame beats (lobby, Hearth) */
+.beat__shade { position: absolute; inset: 0; background: #05080f; opacity: 0; pointer-events: none; }
+.layer--beat::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, rgba(5, 8, 15, 0.78) 0%, rgba(5, 8, 15, 0.25) 36%, rgba(5, 8, 15, 0) 56%),
+    linear-gradient(180deg, rgba(5, 8, 15, 0.5) 0%, rgba(5, 8, 15, 0) 20%); }
+.beat__copy { position: absolute; z-index: 2; left: var(--pad); bottom: clamp(40px, 9vh, 96px); max-width: 620px; }
+.beat__copy h2 { font-size: clamp(2.4rem, 4.4vw, 4.2rem); line-height: 1.02; }
+.beat__copy > p:not(.eyebrow) { margin: 18px 0 0; max-width: 440px; font-size: 16px; color: var(--ivory-2); }
+.facts { display: flex; flex-wrap: wrap; gap: 0 36px; margin: 26px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
+.facts dt { font: 400 9px/1 var(--mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--ivory-3); }
+.facts dd { margin: 8px 0 0; font: 400 17px/1.2 var(--serif); }
+
+/* Film grain over every frame, so stills, clips and renders read as one camera. */
+.grain { position: absolute; inset: -50%; z-index: 7; pointer-events: none; opacity: 0.07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 1.2s steps(6) infinite; }
+@keyframes grain { 0% { transform: translate(0, 0); } 33% { transform: translate(-3%, 2%); } 66% { transform: translate(2%, -3%); } 100% { transform: translate(0, 0); } }
+.stage::before { content: ''; position: absolute; inset: 0 0 auto; height: 140px; z-index: 6; pointer-events: none;
+  background: linear-gradient(180deg, rgba(5, 8, 15, 0.45), rgba(5, 8, 15, 0)); }
+
+/* Chapter rail */
+.rail { position: absolute; z-index: 8; right: calc(var(--pad) - 6px); top: 50%; translate: 0 -50%; list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 4px; opacity: 0; transition: opacity 0.8s var(--ease); }
+.rail.is-on { opacity: 1; }
+.rail.is-quiet { opacity: 0; pointer-events: none; }
+.rail button { display: flex; align-items: center; justify-content: flex-end; gap: 10px; padding: 6px; border: 0; background: none;
+  font: 400 9px/1 var(--mono); letter-spacing: 0.22em; text-transform: uppercase; color: transparent; transition: color 0.5s var(--ease); }
+.rail button span { color: var(--ivory-3); transition: color 0.5s var(--ease); }
+.rail button::after { content: ''; width: 14px; height: 1px; background: var(--ivory-3); transition: width 0.6s var(--ease), background 0.6s var(--ease); }
+.rail button[aria-current] { color: var(--ivory-2); }
+.rail button[aria-current] span { color: var(--ivory); }
+.rail button[aria-current]::after { width: 30px; background: var(--ivory); }
+.rail:hover button { color: var(--ivory-3); }
+.rail button:hover, .rail button:focus-visible { color: var(--ivory); }
+.layer--video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* A 16:9 frame that always covers the viewport, so overlays can use image coordinates. */
+.frame {
+  /* No CSS translate here: GSAP folds it into its own transform. Centre with left/top instead. */
+  --fw: max(100vw, calc(100svh * 16 / 9));
+  position: absolute; left: calc(50% - var(--fw) / 2); top: calc(50% - var(--fw) * 0.28125);
+  width: var(--fw); aspect-ratio: 16 / 9;
+  will-change: transform;
+}
+.frame img, .kb { position: absolute; inset: 0; width: 100%; height: 100%; }
+.frame img { object-fit: cover; user-select: none; }
+.kb { animation: kenburns 28s var(--ease-io) infinite alternate; transform-origin: 50% 46%; }
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.055) translate3d(-0.4%, -0.6%, 0); } }
+
+/* Soft grade over the hero so type reads on the sky. */
+.layer--tower::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(6, 10, 20, 0.5) 0%, rgba(6, 10, 20, 0) 22%),
+    linear-gradient(0deg, rgba(6, 10, 20, 0.62) 0%, rgba(6, 10, 20, 0) 38%),
+    linear-gradient(90deg, rgba(6, 10, 20, 0.45) 0%, rgba(6, 10, 20, 0) 42%);
+}
+
+/* Floors: polygons in image space (see floors.js). The SVG shares the image's box and transform. */
+.floors { position: absolute; inset: 0; z-index: 2; }
+.floors__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.floor { fill: transparent; stroke: none; cursor: pointer; pointer-events: all; outline: none; -webkit-tap-highlight-color: transparent; }
+.floors.is-off { pointer-events: none; }
+.floors.is-off .floor { pointer-events: none; }
+.floor-hl { opacity: 0; pointer-events: none; transition: opacity 0.35s var(--ease); }
+.floor-hl.is-on { opacity: 1; }
+.floor-hl__glow { fill: rgba(255, 214, 150, 0.55); opacity: 0.55; }
+.floor-hl__fill { fill: url(#floor-fill); }
+.floor-hl__edge { fill: none; stroke: rgba(255, 246, 228, 0.95); stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+.floor-hl__lead { stroke: rgba(243, 238, 228, 0.8); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.floor-hl__dot { fill: #fff6e4; }
+.floors__svg:has(.floor:focus-visible) .floor-hl__edge { stroke: #fff; stroke-width: 1.6; }
+
+.floor-tip {
+  position: absolute; z-index: 6; left: 0; top: 0;
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px;
+  min-width: 268px; padding: 14px 18px 14px 16px;
+  background: var(--glass); border: 1px solid var(--line); border-radius: 4px;
+  backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.6);
+  pointer-events: none; opacity: 0; translate: 0 -50%;
+  transition: opacity 0.35s var(--ease);
+}
+.floor-tip.is-on { opacity: 1; }
+.floor-tip__n { display: grid; justify-items: center; padding-right: 16px; border-right: 1px solid var(--line); }
+.floor-tip__n small { font: 400 9px/1 var(--mono); letter-spacing: 0.22em; color: var(--ivory-3); }
+.floor-tip__n b { font: 400 38px/1 var(--serif); margin-top: 4px; }
+.floor-tip__t { font: 400 19px/1.2 var(--serif); }
+.floor-tip__note { margin-top: 4px; font: 400 11px/1.4 var(--mono); letter-spacing: 0.06em; color: var(--ivory-2); }
+.floor-tip__tag {
+  display: inline-block; margin-top: 9px; padding: 4px 9px; border: 1px solid rgba(201, 169, 110, 0.55); border-radius: 2px;
+  font: 400 10px/1 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: #e5cf9f;
+}
+.floor-tip__go { display: none; }
+
+/* Copy on the stage */
+.hero-copy {
+  position: absolute; z-index: 5; left: var(--pad); bottom: clamp(48px, 10vh, 110px);
+  max-width: 560px; pointer-events: none;
+}
+.hero-copy h1 { font-size: clamp(3rem, 6.2vw, 6.2rem); line-height: 0.98; }
+.lede { margin: 22px 0 0; max-width: 380px; font-size: 17px; color: var(--ivory-2); }
+.caption { position: absolute; z-index: 5; left: var(--pad); bottom: clamp(40px, 9vh, 96px); max-width: 560px; pointer-events: none; }
+.caption > * { opacity: 0; visibility: hidden; }
+.caption__line { margin: 0; font: 400 clamp(1.5rem, 2.4vw, 2.3rem)/1.18 var(--serif); text-shadow: 0 2px 40px rgba(0, 0, 0, 0.45); }
+.caption__line em { color: #e9dcc4; }
+.scroll-cue {
+  position: absolute; z-index: 5; right: var(--pad); bottom: clamp(48px, 10vh, 110px);
+  display: flex; align-items: center; gap: 14px;
+  font: 400 10px/1 var(--mono); letter-spacing: 0.24em; text-transform: uppercase; color: var(--ivory-2);
+}
+.scroll-cue span { position: relative; width: 1px; height: 54px; background: var(--line); overflow: hidden; }
+.scroll-cue span::after { content: ''; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--ivory); animation: cue 2.4s var(--ease-io) infinite; }
+@keyframes cue { to { top: 100%; } }
+
+.veil { position: absolute; inset: 0; z-index: 4; background: var(--navy); opacity: 0; pointer-events: none; }
+
+@media (max-width: 820px) {
+  .hero-copy { left: 22px; right: 22px; bottom: 96px; transition: opacity 0.4s var(--ease); }
+  .stage.has-tip .hero-copy, .stage.has-tip .scroll-cue { opacity: 0; }
+  .layer--tower::after { background: linear-gradient(180deg, rgba(6, 10, 20, 0.5) 0%, rgba(6, 10, 20, 0) 18%), linear-gradient(0deg, rgba(6, 10, 20, 0.85) 0%, rgba(6, 10, 20, 0.4) 34%, rgba(6, 10, 20, 0) 52%); }
+  .hero-copy h1 { font-size: 2.7rem; }
+  .lede { font-size: 15px; margin-top: 14px; max-width: 300px; }
+  .scroll-cue { right: auto; left: 50%; translate: -50% 0; bottom: 34px; }
+  .caption { bottom: 72px; left: 22px; right: 22px; }
+  .caption__line { font-size: 1.55rem; }
+  .beat__copy { left: 22px; right: 22px; bottom: 56px; }
+  .beat__copy h2 { font-size: 2.3rem; }
+  .beat__copy > p:not(.eyebrow) { font-size: 15px; }
+  .facts { gap: 0 22px; margin-top: 18px; }
+  .facts dd { font-size: 15px; }
+  .rail { display: none; }
+  .floor-tip {
+    position: fixed; left: 16px !important; right: 16px; top: auto !important; bottom: 18px; translate: none;
+    grid-template-columns: auto 1fr auto; pointer-events: auto;
+  }
+  .floor-hl__lead, .floor-hl__dot { display: none; }
+  .floor-tip__go { display: inline-flex; min-height: 40px; padding: 0 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb, .scroll-cue span::after, .grain { animation: none; }
+}
+
+/* Push-in: the facade opens through a soft iris centred on where the camera is heading (--iris: 0..150). */
+@property --iris { syntax: '<number>'; inherits: false; initial-value: 150; }
+.layer--facade {
+  --iris: 150;
+  -webkit-mask-image: radial-gradient(circle at 50% 42%, #000 calc(var(--iris) * 1% - 9%), transparent calc(var(--iris) * 1%));
+  mask-image: radial-gradient(circle at 50% 42%, #000 calc(var(--iris) * 1% - 9%), transparent calc(var(--iris) * 1%));
+}

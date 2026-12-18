@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Aurora · A boutique house in New York</title>
+  <meta name="description" content="The Aurora, a boutique hotel of thirty floors above the river in New York. Choose your horizon: City Rooms and House Suites.">
+  <meta name="theme-color" content="#0b1326">
+  <link rel="icon" href="/brand/aurora-mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" type="image/avif" fetchpriority="high"
+    imagesrcset="%BASE_URL%img/tower-640.avif 640w, %BASE_URL%img/tower-1024.avif 1024w, %BASE_URL%img/tower-1600.avif 1600w, %BASE_URL%img/tower-1920.avif 1920w, %BASE_URL%img/tower-2720.avif 2720w" imagesizes="max(100vw, 177.78svh)">
+</head>
+<body>
+  <a class="skip" href="#rooms">Skip to rooms</a>
+
+  <header class="nav" data-nav>
+    <a class="brand" href="#top" aria-label="The Aurora, back to the top">
+      <img src="/brand/aurora-mark.svg" alt="" width="34" height="34">
+      <span class="brand__word">The Aurora<small>New York · Est. 1927</small></span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#rooms" data-goto="rooms">Rooms</a>
+      <a href="#lobby" data-goto="lobby">The house</a>
+      <a class="btn btn--glass" href="#reserve" data-goto="reserve">Reserve</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 1-3: the scroll story. The stage stays fixed while the story scrolls. -->
+    <section class="story" id="story" aria-label="Arrive at The Aurora">
+      <div class="stage" data-stage>
+        <div class="layer layer--tower" data-layer="tower">
+          <div class="frame" data-frame="tower">
+            <div class="kb">
+              <picture>
+                <source type="image/avif" srcset="%BASE_URL%img/tower-640.avif 640w, %BASE_URL%img/tower-1024.avif 1024w, %BASE_URL%img/tower-1600.avif 1600w, %BASE_URL%img/tower-1920.avif 1920w, %BASE_URL%img/tower-2720.avif 2720w" sizes="max(100vw, 177.78svh)">
+                <source type="image/webp" srcset="%BASE_URL%img/tower-640.webp 640w, %BASE_URL%img/tower-1024.webp 1024w, %BASE_URL%img/tower-1600.webp 1600w, %BASE_URL%img/tower-1920.webp 1920w, %BASE_URL%img/tower-2720.webp 2720w" sizes="max(100vw, 177.78svh)">
+                <img src="%BASE_URL%img/tower-1600.webp" width="1600" height="900" fetchpriority="high" decoding="async" draggable="false"
+                  alt="The Aurora at blue hour: a slim ivory stone tower with lit windows, across the river from the city">
+              </picture>
+              <div class="floors" data-floors role="group" aria-label="Floors of The Aurora"></div>
+            </div>
+          </div>
+        </div>
+        <div class="layer layer--facade" data-layer="facade" id="lobby" aria-label="Lobby reception and floor directory">
+          <div class="frame" data-frame="facade"></div>
+        </div>
+        <div class="layer layer--video" data-layer="video" aria-hidden="true"></div>
+        <div class="layer layer--suite" data-layer="suite" id="rooms" aria-label="Rooms and suites">
+          <div class="cut" data-cut></div>
+          <aside class="panel" data-panel aria-live="polite"></aside>
+        </div>
+        <div data-beats></div>
+        <div class="layer layer--reserve" data-layer="reserve" id="reserve" role="region" aria-labelledby="reserve-title">
+          <div class="sheet" data-lenis-prevent>
+            <div class="sheet__intro">
+              <p class="eyebrow">Reserve · The Aurora</p>
+              <h2 id="reserve-title">Start with <em>a feeling.</em></h2>
+              <p>Pick a room, a few nights and the people you are bringing. We hold it while you decide.</p>
+            </div>
+            <form class="booking" data-booking novalidate></form>
+          </div>
+        </div>
+        <div class="veil" data-veil aria-hidden="true"></div>
+        <div class="grain" aria-hidden="true"></div>
+
+        <div class="hero-copy" data-hero>
+          <p class="eyebrow">The Aurora · New York</p>
+          <h1>Choose your<br><em>horizon.</em></h1>
+          <p class="lede">Twenty-seven floors above the river. <span class="only-desk">Hover</span><span class="only-mob">Tap</span> a floor to see who sleeps there tonight.</p>
+        </div>
+        <ol class="rail" data-rail aria-hidden="true"></ol>
+        <div class="scroll-cue" data-cue aria-hidden="true"><span></span>Scroll to arrive</div>
+        <div class="floor-tip" data-tip hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <img src="/brand/aurora-mark.svg" alt="" width="28" height="28">
+    <p>The Aurora · Hudson River, New York</p>
+    <p class="mono">A design demo. No bookings, payments or personal data are taken.</p>
+  </footer>
+
+  <div class="viewer" data-viewer role="dialog" aria-modal="true" aria-label="Room views" hidden></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

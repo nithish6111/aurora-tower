@@ -1,0 +1,172 @@
+{
+  "_help": "One entry per 360 room. image: images/pano/<image>.png (built to public/pano by scripts/pano.mjs). Yaw: degrees right of the image centre (-180..180); pitch: degrees up. startYaw is where the room opens; walking through a door you arrive facing the door back. Tune with ?pano-debug in the URL: it shows yaw/pitch under the cursor (click logs it).",
+  "rooms": [
+    {
+      "id": "city-bedroom",
+      "image": "city-bedroom",
+      "startYaw": -28,
+      "doors": [
+        {
+          "to": "city-bath",
+          "yaw": 102,
+          "pitch": -3,
+          "label": "Bath"
+        }
+      ]
+    },
+    {
+      "id": "city-bath",
+      "image": "city-bath",
+      "startYaw": 10,
+      "doors": [
+        {
+          "to": "city-bedroom",
+          "yaw": 134,
+          "pitch": -3,
+          "label": "Bedroom"
+        }
+      ]
+    },
+    {
+      "id": "suite-living",
+      "image": "suite-living",
+      "startYaw": -45,
+      "doors": [
+        {
+          "to": "suite-bedroom",
+          "yaw": 70,
+          "pitch": -2,
+          "label": "Bedroom"
+        },
+        {
+          "to": "suite-bath",
+          "yaw": 151,
+          "pitch": -4,
+          "label": "Bath"
+        }
+      ]
+    },
+    {
+      "id": "suite-bedroom",
+      "image": "suite-bedroom",
+      "startYaw": -10,
+      "doors": [
+        {
+          "to": "suite-living",
+          "yaw": 148,
+          "pitch": -3,
+          "label": "Living"
+        },
+        {
+          "to": "suite-bath",
+          "yaw": -110,
+          "pitch": -2,
+          "label": "Bath"
+        }
+      ]
+    },
+    {
+      "id": "suite-bath",
+      "image": "suite-bath",
+      "startYaw": 30,
+      "doors": [
+        {
+          "to": "suite-bedroom",
+          "yaw": 137,
+          "pitch": -5,
+          "label": "Bedroom"
+        },
+        {
+          "to": "suite-living",
+          "yaw": 171,
+          "pitch": -2,
+          "label": "Living"
+        }
+      ]
+    },
+    {
+      "id": "lobby-hall",
+      "image": "lobby-hall",
+      "startYaw": -50,
+      "doors": [
+        {
+          "to": "lobby-hearth",
+          "yaw": 90,
+          "pitch": -2,
+          "label": "Hearth"
+        },
+        {
+          "to": "reception",
+          "yaw": 32,
+          "pitch": -9,
+          "label": "Reception"
+        }
+      ]
+    },
+    {
+      "id": "lobby-hearth",
+      "image": "lobby-hearth",
+      "startYaw": -40,
+      "doors": [
+        {
+          "to": "lobby-hall",
+          "yaw": 99,
+          "pitch": -2,
+          "label": "Lobby"
+        }
+      ]
+    },
+    {
+      "id": "roof-bar",
+      "image": "roof-bar",
+      "startYaw": -40,
+      "doors": [
+        {
+          "to": "roof-terrace",
+          "yaw": 87,
+          "pitch": -2,
+          "label": "Terrace"
+        }
+      ]
+    },
+    {
+      "id": "roof-terrace",
+      "image": "roof-terrace",
+      "startYaw": -38,
+      "doors": [
+        {
+          "to": "roof-bar",
+          "yaw": 60,
+          "pitch": -3,
+          "label": "Bar"
+        }
+      ]
+    },
+    {
+      "id": "gym-studio",
+      "image": "gym-studio",
+      "startYaw": -65,
+      "doors": [
+        {
+          "to": "gym-pool",
+          "yaw": -8,
+          "pitch": -4,
+          "label": "Pool"
+        }
+      ]
+    },
+    {
+      "id": "gym-pool",
+      "image": "gym-pool",
+      "startYaw": -62,
+      "doors": [
+        {
+          "to": "gym-studio",
+          "yaw": 92,
+          "pitch": -3,
+          "label": "Gym"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "city-bath": {
+    "vfov": 154.3,
+    "desk": "city-bath.webp",
+    "mob": "city-bath-m.webp"
+  },
+  "city-bedroom": {
+    "vfov": 154.3,
+    "desk": "city-bedroom.webp",
+    "mob": "city-bedroom-m.webp"
+  },
+  "gym-pool": {
+    "vfov": 154.3,
+    "desk": "gym-pool.webp",
+    "mob": "gym-pool-m.webp"
+  },
+  "gym-studio": {
+    "vfov": 154.3,
+    "desk": "gym-studio.webp",
+    "mob": "gym-studio-m.webp"
+  },
+  "lobby-hall": {
+    "vfov": 154.3,
+    "desk": "lobby-hall.webp",
+    "mob": "lobby-hall-m.webp"
+  },
+  "lobby-hearth": {
+    "vfov": 154.3,
+    "desk": "lobby-hearth.webp",
+    "mob": "lobby-hearth-m.webp"
+  },
+  "roof-bar": {
+    "vfov": 154.3,
+    "desk": "roof-bar.webp",
+    "mob": "roof-bar-m.webp"
+  },
+  "roof-terrace": {
+    "vfov": 154.3,
+    "desk": "roof-terrace.webp",
+    "mob": "roof-terrace-m.webp"
+  },
+  "suite-bath": {
+    "vfov": 154.3,
+    "desk": "suite-bath.webp",
+    "mob": "suite-bath-m.webp"
+  },
+  "suite-bedroom": {
+    "vfov": 154.3,
+    "desk": "suite-bedroom.webp",
+    "mob": "suite-bedroom-m.webp"
+  },
+  "suite-living": {
+    "vfov": 154.3,
+    "desk": "suite-living.webp",
+    "mob": "suite-living-m.webp"
+  }
+}

@@ -1,0 +1,107 @@
+/* The cutaway: a large lit model in the scene. Placed and sized by suite.js (left, top, width). */
+.cut { position: absolute; aspect-ratio: 16 / 9; perspective: 1600px; will-change: transform; }
+.cut__tilt, .cut__drift, .cut__cam { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
+.cut__room { position: absolute; left: var(--mx); top: var(--my); width: 100%; height: 100%; }
+.cut__room:not(.is-on) { opacity: 0; visibility: hidden; }
+.cut__room img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none;
+  -webkit-mask-image: radial-gradient(58% 62% at calc(50% - var(--mx)) calc(50% - var(--my)), #000 70%, transparent 100%);
+  mask-image: radial-gradient(58% 62% at calc(50% - var(--mx)) calc(50% - var(--my)), #000 70%, transparent 100%);
+}
+/* Warm light pooling under the model, and the soft shadow it casts on the floor of the scene. */
+.cut__glow { position: absolute; left: 14%; right: 14%; top: 12%; bottom: 8%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(236, 196, 140, 0.22), rgba(236, 196, 140, 0.06) 55%, transparent);
+  filter: blur(30px); mix-blend-mode: screen; pointer-events: none; }
+.cut__floor { position: absolute; left: 18%; right: 14%; bottom: 2%; height: 16%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0)); filter: blur(22px); pointer-events: none; }
+
+.spot {
+  position: absolute; z-index: 2; width: 34px; height: 34px; margin: -17px 0 0 -17px; padding: 0;
+  border: 1px solid rgba(243, 238, 228, 0.6); border-radius: 50%;
+  background: rgba(11, 19, 38, 0.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  display: grid; place-items: center;
+  transition: transform 0.5s var(--ease), background 0.5s var(--ease);
+}
+.spot::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--ivory); box-shadow: 0 0 12px rgba(255, 240, 210, 0.9); }
+.spot::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid rgba(243, 238, 228, 0.5); animation: ping 2.8s var(--ease) infinite; }
+@keyframes ping { from { transform: scale(1); opacity: 0.9; } to { transform: scale(2.1); opacity: 0; } }
+.spot:hover, .spot:focus-visible { transform: scale(1.12); background: rgba(11, 19, 38, 0.75); }
+.spot__label {
+  position: absolute; left: calc(100% + 10px); top: 50%; translate: 0 -50%; white-space: nowrap;
+  padding: 7px 11px; border: 1px solid var(--line); border-radius: 3px; background: var(--glass-strong);
+  font: 400 10px/1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--ivory-2); pointer-events: none; transition: color 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+.spot--left .spot__label { left: auto; right: calc(100% + 10px); }
+.spot:hover .spot__label, .spot:focus-visible .spot__label { color: var(--ivory); border-color: rgba(243, 238, 228, 0.45); }
+
+.panel {
+  position: absolute; z-index: 3; right: calc(var(--pad) + 44px); bottom: clamp(28px, 7vh, 72px);
+  width: min(368px, 29vw); max-height: calc(100svh - var(--nav-h) - 56px); overflow: auto;
+  padding: 24px 24px 22px; border: 1px solid rgba(243, 238, 228, 0.16); border-radius: 14px;
+  background: linear-gradient(160deg, rgba(243, 238, 228, 0.09), rgba(243, 238, 228, 0.02) 40%), rgba(10, 16, 32, 0.52);
+  backdrop-filter: blur(26px) saturate(1.35); -webkit-backdrop-filter: blur(26px) saturate(1.35);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 235, 0.14), 0 50px 100px -40px rgba(0, 0, 0, 0.8);
+  scrollbar-width: none;
+}
+.toggle { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; margin-bottom: 26px; border: 1px solid var(--line); border-radius: 999px; position: relative; }
+.toggle button {
+  position: relative; z-index: 1; min-height: 36px; border: 0; background: transparent; border-radius: 999px;
+  font: 400 10px/1 var(--mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ivory-2);
+  transition: color 0.5s var(--ease);
+}
+.toggle button[aria-pressed='true'] { color: var(--navy); }
+.toggle__pill { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--ivory);
+  transition: transform 0.7s var(--ease); }
+.toggle[data-room='suite'] .toggle__pill { transform: translateX(100%); }
+
+.panel h2 { font-size: 34px; line-height: 1.05; }
+.panel .eyebrow { margin-bottom: 12px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 22px 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stats div { padding: 14px 0; }
+.stats div + div { padding-left: 14px; border-left: 1px solid var(--line); }
+.stats dt { font: 400 9px/1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--ivory-3); }
+.stats dd { margin: 8px 0 0; font: 400 20px/1 var(--serif); }
+.stats dd small { font: 400 10px var(--mono); color: var(--ivory-3); margin-left: 3px; }
+.price { display: flex; align-items: baseline; gap: 10px; margin: 20px 0 0; }
+.price span { font: 400 9px/1 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--ivory-3); }
+.price b { font: 400 30px/1 var(--serif); }
+.price small { font: 400 11px var(--mono); color: var(--ivory-3); }
+.panel__desc { margin: 14px 0 0; font-size: 14px; line-height: 1.65; color: var(--ivory-2); }
+.views { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.views button {
+  width: 100%; display: flex; align-items: center; gap: 12px;
+  padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left;
+  font: 400 11px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ivory-2);
+  transition: color 0.4s var(--ease), padding 0.5s var(--ease);
+}
+.views button:hover, .views button:focus-visible { color: var(--ivory); padding-left: 6px; }
+.views button span { margin-left: auto; font-family: var(--sans); transition: transform 0.5s var(--ease); }
+.views button:hover span { transform: translateX(4px); }
+.views .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgba(201, 169, 110, 0.8); flex: none; }
+.panel__cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+.panel [data-swap] { will-change: opacity, transform; }
+
+@media (max-width: 1100px) and (min-width: 821px) {
+  .panel { width: 330px; padding: 20px; right: var(--pad); }
+  .panel__desc { display: none; }
+}
+
+@media (max-width: 820px) {
+  .spot__label { padding: 5px 7px; font-size: 9px; }
+  .spot { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+  .panel {
+    left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); width: auto; max-height: 50svh;
+    padding: 16px 18px 16px; border-radius: 16px;
+  }
+  .toggle { margin-bottom: 16px; }
+  .panel h2 { font-size: 28px; }
+  .stats { margin-top: 14px; }
+  .stats div { padding: 10px 0; }
+  .price { margin-top: 12px; }
+  .price b { font-size: 24px; }
+  .panel__desc, .views { display: none; }
+  .panel__cta { margin-top: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .spot::after { animation: none; } }

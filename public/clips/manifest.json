@@ -1,0 +1,17 @@
+{
+  "a": {
+    "desk": "clips/clip-a-desk.mp4",
+    "mob": "clips/clip-a-mob.mp4",
+    "duration": 6
+  },
+  "b": {
+    "desk": "clips/clip-b-desk.mp4",
+    "mob": "clips/clip-b-mob.mp4",
+    "duration": 6
+  },
+  "c": {
+    "desk": "clips/clip-c-desk.mp4",
+    "mob": "clips/clip-c-mob.mp4",
+    "duration": 6
+  }
+}
