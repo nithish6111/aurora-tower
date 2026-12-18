@@ -50,7 +50,7 @@
     {
       "id": "suite-living",
       "image": "suite-living",
-      "startYaw": -45,
+      "startYaw": -85,
       "doors": [
         {
           "to": "suite-bedroom",

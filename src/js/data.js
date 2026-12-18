@@ -48,7 +48,7 @@ export const ROOMS = {
       { view: 'bath', label: 'Bath', x: 1150, y: 420 },
     ],
     views: [
-      { id: 'living', label: 'Living & Dining', pano: 'suite-living', image: ['living'], alt: 'Suite living room at dusk with a curved cream sofa and river views' },
+      { id: 'living', label: 'Living & Dining', pano: 'suite-living', image: ['living'], alt: 'Suite living room at dusk: a curved cream sofa and a double-height glass wall open to the terrace and the river' },
       { id: 'bed', label: 'Bedroom', pano: 'suite-bedroom', image: ['suite-bed'], alt: 'Suite bedroom at dusk with a terrace door open to the river and the skyline' },
       { id: 'bath', label: 'Bath', pano: 'suite-bath', image: ['bath'], alt: 'Travertine bath with a freestanding tub and two round brass mirrors' },
       { id: 'terrace', label: 'Terrace', pano: 'suite-terrace', image: ['living'], alt: 'The suite terrace at blue hour: a fire table, loungers, dining under a bronze pergola and the river skyline' },
