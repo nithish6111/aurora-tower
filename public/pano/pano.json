@@ -11,6 +11,12 @@
           "yaw": 102,
           "pitch": -3,
           "label": "Bath"
+        },
+        {
+          "to": "city-terrace",
+          "yaw": -67,
+          "pitch": -4,
+          "label": "Terrace"
         }
       ]
     },
@@ -43,6 +49,12 @@
           "yaw": 151,
           "pitch": -4,
           "label": "Bath"
+        },
+        {
+          "to": "suite-terrace",
+          "yaw": -105,
+          "pitch": -4,
+          "label": "Terrace"
         }
       ]
     },
@@ -167,6 +179,34 @@
           "label": "Gym"
         }
       ]
+    },
+    {
+      "id": "city-terrace",
+      "image": "city-terrace",
+      "startYaw": 180,
+      "doors": [
+        {
+          "to": "city-bedroom",
+          "yaw": 0,
+          "pitch": -4,
+          "label": "Bedroom"
+        }
+      ],
+      "faceOut": true
+    },
+    {
+      "id": "suite-terrace",
+      "image": "suite-terrace",
+      "startYaw": 0,
+      "doors": [
+        {
+          "to": "suite-living",
+          "yaw": -146,
+          "pitch": -4,
+          "label": "Living"
+        }
+      ],
+      "faceOut": true
     }
   ]
 }

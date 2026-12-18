@@ -24,6 +24,7 @@ export const ROOMS = {
     views: [
       { id: 'bed', label: 'Bedroom', pano: 'city-bedroom', image: ['room-city'], alt: 'City Room at dusk: a king bed in ivory linen, a writing desk and a window wall over Manhattan' },
       { id: 'bath', label: 'Bath', pano: 'city-bath', image: ['bath-city', 'bath'], alt: 'City Room bath: a glass rain shower, a lit round mirror and the skyline beyond' },
+      { id: 'terrace', label: 'Terrace', pano: 'city-terrace', image: ['room-city'], alt: 'The City Room balcony at blue hour: a glass rail, two lounge chairs and the avenue far below' },
     ],
   },
   suite: {
@@ -48,6 +49,7 @@ export const ROOMS = {
       { id: 'living', label: 'Living & Dining', pano: 'suite-living', image: ['living'], alt: 'Suite living room at dusk with a curved cream sofa and river views' },
       { id: 'bed', label: 'Bedroom', pano: 'suite-bedroom', image: ['suite-bed'], alt: 'Suite bedroom at dusk with a terrace door open to the river and the skyline' },
       { id: 'bath', label: 'Bath', pano: 'suite-bath', image: ['bath'], alt: 'Travertine bath with a freestanding tub and two round brass mirrors' },
+      { id: 'terrace', label: 'Terrace', pano: 'suite-terrace', image: ['living'], alt: 'The suite terrace at blue hour: a fire table, loungers, dining under a bronze pergola and the river skyline' },
     ],
   },
 };
