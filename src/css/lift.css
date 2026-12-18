@@ -111,3 +111,9 @@
 @media (min-width: 821px) {
   .reception .desk-panel { left: var(--pad); right: auto; bottom: calc(clamp(22px, 4.5vh, 44px) + 64px); }
 }
+/* Phones: slide the still so the floor board is centred near the top, the card sits below it,
+   Back moves up under the menu bar, and the lift marker sits at the top right. */
+@media (max-width: 820px) {
+  .reception__frame { transform-origin: 36% 50%; translate: 14% -10%; }
+  .reception__back { bottom: auto; top: calc(var(--nav-h, 64px) + 10px); }
+}

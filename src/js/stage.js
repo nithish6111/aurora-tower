@@ -123,6 +123,7 @@ export function initStage({ floors, lenis, suite, desk, onLobby }) {
   let preloadedRooms = false;
   let lastChapter = -1;
   let lastP = 0;
+  let gliding = 0; // a menu link is gliding the scroll: passing the lobby on the way does not open it
   const LOBBY = PUSH + IRIS; // the iris has opened on the lobby: open the 360 lobby viewer
   ScrollTrigger.create({
     trigger: story,
@@ -133,7 +134,7 @@ export function initStage({ floors, lenis, suite, desk, onLobby }) {
     animation: tl,
     onUpdate(self) {
       const p = self.progress;
-      if (lastP < f(LOBBY) && p >= f(LOBBY) && self.direction > 0) onLobby?.();
+      if (lastP < f(LOBBY) && p >= f(LOBBY) && self.direction > 0 && performance.now() > gliding) onLobby?.();
       lastP = p;
       floors.setEnabled(p < f(CLIMB[1] + 0.005)); // live through the push-in and the climb, until the iris opens
       const c = chapterAt(p);
@@ -166,7 +167,9 @@ export function initStage({ floors, lenis, suite, desk, onLobby }) {
     const m = marks[id] ?? 0;
     const y = story.offsetTop + m * (story.offsetHeight - innerHeight);
     const dist = Math.abs(scrollY - y) / innerHeight;
-    if (lenis && !reduced) lenis.scrollTo(y, { duration: Math.min(4.5, 1.6 + dist * 0.18), easing: (t) => 1 - Math.pow(1 - t, 4) });
+    const glide = Math.min(4.5, 1.6 + dist * 0.18);
+    gliding = performance.now() + glide * 1000 + 300;
+    if (lenis && !reduced) lenis.scrollTo(y, { duration: glide, easing: (t) => 1 - Math.pow(1 - t, 4) });
     else window.scrollTo(0, y);
     return reduced ? 50 : Math.min(4500, 1600 + dist * 180) + 100;
   }

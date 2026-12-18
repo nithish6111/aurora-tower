@@ -173,7 +173,16 @@ export function initLift({ onArrive }) {
     if (k && !busy) name.textContent = `${Number(k.dataset.n) === 1 ? 'Lobby' : `Floor ${k.dataset.n}`} · ${floorOf(Number(k.dataset.n)).title}`;
   });
   view.querySelector('.lift__keys').addEventListener('pointerleave', () => { if (!busy) name.textContent = floorOf(at).title; });
-  out.addEventListener('click', () => { const f = floorOf(at); close(() => onArrive(f)); });
+  // Step out: the floor opens underneath while the car still covers the screen, then the car fades away over it,
+  // so nothing in between (the reception, the lobby, the page) shows for a moment.
+  out.addEventListener('click', () => {
+    const f = floorOf(at);
+    out.hidden = true;
+    if (f.n === 1) return close();
+    onArrive(f);
+    lastFocus = null;
+    setTimeout(() => close(), quick() ? 0 : 950);
+  });
 
   let lastFocus = null;
   function openLift() {

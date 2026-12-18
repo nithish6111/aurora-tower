@@ -69,6 +69,7 @@ export function initDesk({ frame, onPick, onReserve, onPlans, onBack, onLift }) 
   // The lift marker sits on the first lift's doors; it follows the zoom (kept on screen on a narrow phone).
   const liftBtn = view.querySelector('.reception__lift');
   function placeLift() {
+    if (innerWidth <= 820) { liftBtn.style.transform = `translate(${innerWidth - 46}px, ${Math.max(96, innerHeight * 0.16)}px)`; return; }
     const r = zoom.getBoundingClientRect();
     const x = Math.min(innerWidth - 56, Math.max(56, r.left + LIFT[0] * r.width));
     liftBtn.style.transform = `translate(${x}px, ${r.top + LIFT[1] * r.height}px)`;
@@ -146,9 +147,9 @@ export function initDesk({ frame, onPick, onReserve, onPlans, onBack, onLift }) 
       .fromTo(dir.querySelectorAll('.dir__row'), { autoAlpha: 0, x: -6 }, { autoAlpha: 1, x: 0, duration: 0.4, stagger: 0.015 }, 0.35)
       .fromTo(card, { autoAlpha: 0, x: isMobile() ? 0 : 40 }, { autoAlpha: 1, x: 0, duration: 0.6, ease: 'power2.out' }, 0.5);
   }
-  function close(then) {
+  function close(then, { instant = false } = {}) {
     if (view.hidden) return then?.();
-    gsap.to(view, { autoAlpha: 0, duration: reducedMotion() ? 0 : 0.35, onComplete: () => { view.hidden = true; lastFocus?.focus?.(); then?.(); } });
+    gsap.to(view, { autoAlpha: 0, duration: instant || reducedMotion() ? 0 : 0.35, onComplete: () => { view.hidden = true; lastFocus?.focus?.(); then?.(); } });
   }
   view.querySelector('.reception__back').addEventListener('click', () => close(onBack));
   view.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(onBack); } });

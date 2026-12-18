@@ -147,11 +147,11 @@ export function initViewer({ lenis, onReserve, onClose, locked, onPlace }) {
     r.views.forEach((v) => preload(pick(...v.image)));
   }
 
-  function close(then) {
-    if (el.hidden) return;
+  function close(then, { instant = false } = {}) {
+    if (el.hidden) return then?.();
     drift?.kill();
     const shot = shotEl(index);
-    const quick = reducedMotion();
+    const quick = instant || reducedMotion();
     if (!quick) gsap.to(shot, { scale: 1.12, filter: 'blur(10px)', duration: 0.8, ease: 'power2.in' });
     gsap.to(el, {
       autoAlpha: 0, duration: quick ? 0.01 : 0.8, ease: 'power2.inOut',

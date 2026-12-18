@@ -10,7 +10,7 @@ import { picture, preload, reducedMotion } from './media.js';
  */
 const smooth = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
 
-export function initVeranda({ lenis, onOpen, onClose }) {
+export function initVeranda({ lenis, onOpen, onClose, onClosing }) {
   const el = Object.assign(document.createElement('div'), { className: 'veranda' });
   el.setAttribute('role', 'dialog');
   el.setAttribute('aria-modal', 'true');
@@ -189,6 +189,7 @@ export function initVeranda({ lenis, onOpen, onClose }) {
 
   function close({ quick = false } = {}) {
     if (el.hidden) return;
+    onClosing?.(); // the page behind gets ready (e.g. back on the tower) before the corridor fades
     const done = () => {
       cancelAnimationFrame(raf);
       el.hidden = true;

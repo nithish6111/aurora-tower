@@ -50,6 +50,7 @@ async function boot() {
   };
   let desk = null;
   let lift = null;
+  let toTower = false; // a floor reached from the reception or the lift: leaving it goes back to the tower, not the still lobby
   let fromScroll = false; // the scroll opened the lobby 360 after the tower: Back returns to the tower
   let fromTower = false; // the lobby opens straight from the tower: closing it has no room model to zoom out of
   let veranda;
@@ -59,7 +60,7 @@ async function boot() {
     // A room opened from a floor's gallery steps back out of its door; Reserve leaves the gallery too.
     onClose: (o) => {
       if (veranda.isOpen()) return o?.quiet ? veranda.close({ quick: true }) : veranda.back();
-      if (fromScroll) { fromScroll = false; fromTower = false; stage.jump('tower'); return; }
+      if (fromScroll || toTower) { fromScroll = false; fromTower = false; toTower = false; stage.jump('tower'); return; }
       if (fromTower) fromTower = false; else suite.zoomOut();
     },
     locked: () => veranda.isOpen() || Boolean(stage?.plansOpen) || Boolean(desk?.isOpen) || Boolean(lift?.isOpen),
@@ -67,6 +68,7 @@ async function boot() {
   });
   veranda = initVeranda({
     lenis,
+    onClosing: () => { if (toTower) { toTower = false; stage.jump('tower'); } },
     onOpen: (room, n) => { suite.select(room, { animate: false }); viewer.setFloor(n, 'Back to the gallery'); viewer.open(room, ROOMS[room].views[0].id); },
   });
   suite = initSuite({ onView: (room, view, origin, zoom) => viewer.open(room, view, origin, zoom), onReserve: goReserve });
@@ -80,13 +82,16 @@ async function boot() {
   // The Reception (a door in the 360 lobby): a floor on its board leaves the lobby and goes there.
   const leaveLobby = (then) => { desk.close(); fromScroll = false; fromTower = false; viewer.close(then); };
   desk = initDesk({ frame: document.querySelector('[data-frame="facade"]'),
-    onPick: (room, n, link) => (link === 'lobby' ? desk.close() : leaveLobby(() => onPick(room, n, link))),
+    onPick: (room, n, link) => (link === 'lobby' ? desk.close() : leaveLobby(() => { toTower = true; onPick(room, n, link); })),
     onReserve: (room) => leaveLobby(() => goReserve(room)),
     onPlans: () => leaveLobby(() => stage.openPlans()),
     onBack: () => {},
     onLift: () => lift.open() });
   // The lift (a marker on the reception's lift doors): it rides to a floor, and "Step out" goes there.
-  lift = initLift({ onArrive: (f) => (f.link === 'lobby' ? undefined : leaveLobby(() => onPick(f.room, f.n, f.link))) });
+  lift = initLift({ onArrive: (f) => {
+    desk.close(null, { instant: true }); fromScroll = false; fromTower = false; toTower = true;
+    viewer.close(() => onPick(f.room, f.n, f.link), { instant: true });
+  } });
   stage = initStage({ floors, lenis, suite, desk, onLobby: () => { fromTower = true; fromScroll = true; viewer.open('lobby', 'hall'); } });
 
   // In-page links go through the film: each chapter is a place in the one scroll.
