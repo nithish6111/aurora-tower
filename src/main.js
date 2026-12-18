@@ -108,7 +108,9 @@ async function boot() {
     toTower = true;
     viewer.close(() => onPick(f.room, f.n, f.link), { instant: true });
   } });
-  stage = initStage({ floors, lenis, suite, desk, onLobby: () => { fromTower = true; fromScroll = true; viewer.open('lobby', 'hall'); } });
+  const openLobby = () => { fromTower = true; fromScroll = true; viewer.open('lobby', 'hall'); };
+  stage = initStage({ floors, lenis, suite, desk, onLobby: openLobby,
+    onReception: () => { openLobby(); desk.open(); } });
 
   // In-page links go through the film: each chapter is a place in the one scroll.
   document.addEventListener('click', (e) => {
@@ -120,6 +122,8 @@ async function boot() {
       if (id !== 'rooms') stage.closePlans({ quick: true });
       if (id === 'rooms') return stage.gotoRooms();
       if (id === 'reserve') return goReserve(suite.room);
+      // The house: glide to the lobby, then step into its 360 (the still under the scroll is not a place to stop).
+      if (id === 'lobby') return setTimeout(openLobby, stage.goto('lobby'));
       if (id in stage.marks) stage.goto(id);
     };
     if (document.querySelector('[data-viewer]').hidden) { veranda.close({ quick: true }); foyer.close({ quick: true }); route(); }

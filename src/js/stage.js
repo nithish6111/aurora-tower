@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
  * Hearth -> the reserve sheet over the last frame. The reception layer is the old facade layer. The room plans (the
  * cutaway) are no longer in the film: the directory opens them over the reception (openPlans).
  */
-export function initStage({ floors, lenis, suite, desk, onLobby }) {
+export function initStage({ floors, lenis, suite, desk, onLobby, onReception }) {
   const $ = (s) => document.querySelector(s);
   const story = $('#story');
   const towerFrame = $('[data-frame="tower"]');
@@ -209,7 +209,8 @@ export function initStage({ floors, lenis, suite, desk, onLobby }) {
       .to(cut, { scale: 0.9, y: -30, duration: 0.6, ease: 'power2.in' }, 0)
       .to(suiteLayer, { autoAlpha: 0, duration: 0.5 }, 0.15);
   }
-  back.addEventListener('click', () => closePlans());
+  // "Back to reception": the plans close onto the live lobby 360 with the reception open, not the still behind them.
+  back.addEventListener('click', () => { closePlans({ quick: true }); onReception?.(); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && plansOpen && document.querySelector('[data-viewer]').hidden) closePlans(); });
 
   return {
