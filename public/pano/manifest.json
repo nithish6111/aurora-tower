@@ -1,8 +1,8 @@
 {
   "city-bath": {
     "vfov": 154.3,
-    "desk": "city-bath.webp?v=0959468e",
-    "mob": "city-bath-m.webp?v=04f8aa16"
+    "desk": "city-bath.webp?v=fc203d54",
+    "mob": "city-bath-m.webp?v=317ffb33"
   },
   "city-bedroom-high": {
     "vfov": 154.3,
@@ -31,8 +31,8 @@
   },
   "lobby-hall": {
     "vfov": 154.3,
-    "desk": "lobby-hall.webp?v=378e2a12",
-    "mob": "lobby-hall-m.webp?v=4b1b8cf7"
+    "desk": "lobby-hall.webp?v=64b8d993",
+    "mob": "lobby-hall-m.webp?v=71b0888d"
   },
   "lobby-hearth": {
     "vfov": 154.3,
@@ -41,8 +41,8 @@
   },
   "roof-bar": {
     "vfov": 154.3,
-    "desk": "roof-bar.webp?v=ae2e3ab9",
-    "mob": "roof-bar-m.webp?v=ca109275"
+    "desk": "roof-bar.webp?v=6e660578",
+    "mob": "roof-bar-m.webp?v=5294e00a"
   },
   "roof-terrace": {
     "vfov": 154.3,
@@ -51,22 +51,22 @@
   },
   "suite-bath": {
     "vfov": 154.3,
-    "desk": "suite-bath.webp?v=837f32bb",
-    "mob": "suite-bath-m.webp?v=cade1828"
+    "desk": "suite-bath.webp?v=6e3430b0",
+    "mob": "suite-bath-m.webp?v=3763e93e"
   },
   "suite-bedroom": {
     "vfov": 154.3,
-    "desk": "suite-bedroom.webp?v=97eae555",
-    "mob": "suite-bedroom-m.webp?v=542a6035"
+    "desk": "suite-bedroom.webp?v=f54a698a",
+    "mob": "suite-bedroom-m.webp?v=17b31fe4"
   },
   "suite-living": {
     "vfov": 154.3,
-    "desk": "suite-living.webp?v=904867b0",
-    "mob": "suite-living-m.webp?v=23410773"
+    "desk": "suite-living.webp?v=bc218f22",
+    "mob": "suite-living-m.webp?v=30ad5d23"
   },
   "suite-terrace": {
     "vfov": 154.3,
-    "desk": "suite-terrace.webp?v=29ac608d",
-    "mob": "suite-terrace-m.webp?v=957d8c3e"
+    "desk": "suite-terrace.webp?v=4fa52e8c",
+    "mob": "suite-terrace-m.webp?v=75cb3a0d"
   }
 }
